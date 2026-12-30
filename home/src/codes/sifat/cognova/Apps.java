@@ -19,7 +19,8 @@ import java.util.Map;
 /** The apps on the tablet, and which of them stand on the home screen. */
 final class Apps {
     static final int ON_HOME = 5;
-    private static final String OLD_BROWSER = "org.chromium.webview_shell";
+    /** What the system brings along: plain Android 9 the first, LineageOS 18.1 the second. */
+    private static final List<String> PLAIN_BROWSERS = Arrays.asList("org.chromium.webview_shell", "org.lineageos.jelly");
 
     static final class Entry {
         final ComponentName name;
@@ -45,11 +46,16 @@ final class Apps {
     private static final Map<String, Integer> NAMES = new HashMap<>();
     static {
         SIGNS.put("org.chromium.webview_shell", R.drawable.ic_browser);
+        SIGNS.put("org.lineageos.jelly", R.drawable.ic_browser);
         SIGNS.put("com.android.camera2", R.drawable.ic_camera);
         SIGNS.put("com.android.gallery3d", R.drawable.ic_photos);
         SIGNS.put("com.android.documentsui", R.drawable.ic_files);
         SIGNS.put("com.android.music", R.drawable.ic_music);
         SIGNS.put("com.android.calendar", R.drawable.ic_calendar);
+        SIGNS.put("org.lineageos.eleven", R.drawable.ic_music);
+        SIGNS.put("org.lineageos.etar", R.drawable.ic_calendar);
+        SIGNS.put("org.lineageos.recorder", R.drawable.ic_recorder);
+        SIGNS.put("org.lineageos.audiofx", R.drawable.ic_sound);
         SIGNS.put("com.android.deskclock", R.drawable.ic_clock);
         SIGNS.put("com.android.settings", R.drawable.ic_settings);
         SIGNS.put("com.android.calculator2", R.drawable.ic_calculator);
@@ -80,7 +86,7 @@ final class Apps {
         boolean current = Sites.installed(context, Sites.BROWSER);
         for (ResolveInfo info : pm.queryIntentActivities(launcher, 0)) {
             String app = info.activityInfo.packageName;
-            if (current && app.equals(OLD_BROWSER)) continue;     // two would both be called Browser
+            if (current && PLAIN_BROWSERS.contains(app)) continue;     // two would both be called Browser
             Integer sign = SIGNS.get(info.activityInfo.name), name = NAMES.get(app);
             if (sign == null) sign = SIGNS.get(app);
             Drawable icon = sign == null ? info.loadIcon(pm) : context.getDrawable(sign);

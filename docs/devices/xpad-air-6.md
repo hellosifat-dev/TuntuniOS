@@ -52,5 +52,6 @@ The list for `scripts/remove_apps.py`: [xpad-air-6.apps.txt](xpad-air-6.apps.txt
 - [x] Clean Android 9 system with [CogNova](../COGNOVA.md) on top, 2026-12-30
 - [x] [Encrypted storage](../ENCRYPTION.md), 2026-12-30
 - [x] 720p video at 30 frames, H.264 and VP9, in the hardware decoder: no frame lost in 250
-- [x] Wi-Fi finds networks; [ ] joining one
-- [ ] Sound heard, camera pictures, sleep
+- [x] Clean Android 11 system (LineageOS 18.1 GSI), 2026-12-30, with the CogNova home app; no encryption on it yet
+- [x] Wi-Fi joined and internet used, a picture taken with the back camera, screen turned (all on Android 11)
+- [ ] Sound heard, front camera, sleep

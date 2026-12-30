@@ -9,7 +9,8 @@ put() {   # file, place, mode, label
     mkdir -p "$(dirname "$2")" && cp "$from/$1" "$2" && chown root:root "$2" && chmod "$3" "$2" && chcon "u:object_r:$4:s0" "$2" || fail "$2"
     [ "$(md5sum < "$from/$1")" = "$(md5sum < "$2")" ] || fail "$2 is not the same after copying"
 }
-rm -f /system/product/overlay/*.apk
+# only our own: from Android 10 on the system keeps its own packages in the same folder
+rm -f /system/product/overlay/theme-*.apk
 put cognova-home.apk /system/priv-app/CogNovaHome/CogNovaHome.apk 644 system_file
 for file in "$from"/theme-*.apk; do name=${file##*/}; put "$name" "/system/product/overlay/$name" 644 vendor_overlay_file; done
 chmod 755 /system/priv-app/CogNovaHome /system/product/overlay

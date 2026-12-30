@@ -55,6 +55,9 @@ GCompris asks for access to photos and files. Its games also work when the answe
 - Clock is dark in both looks, because it draws white signs itself. Notifications are dark in both too.
 - The base's own technical names (`treble`, `alps`) remain in the build fingerprint. No screen seen so far shows them.
 - Built against Android 9. Another version has other names inside; the build stops when a private name is missing.
+- On Android 11 (LineageOS 18.1) only the home app has been tried. It works as a normal app: `adb install`, then
+  `adb shell cmd package set-home-activity codes.sifat.cognova/.HomeActivity`. The colour packages do not fit yet, and
+  that image shares blocks between files, so its system partition cannot simply be made writable.
 - The browser, calendar and music apps of plain Android are old and keep their own look inside. The browser is from
   2018; for today's web, install a current one.
 - Settings counts memory its own way and may show what the kernel claims.

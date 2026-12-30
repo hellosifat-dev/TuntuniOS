@@ -16,7 +16,7 @@ planned: there is no kernel source or device tree for this tablet.
 A generic system image (GSI) of Android 12 or newer is unlikely to run well (kernel 3.18 without the BPF
 syscall). Android 11 still has a path for such kernels. The kernel mounts `system` as the root folder, so the
 image has to be the `ab` kind for 32-bit with a 64-bit binder (`arm32_binder64-ab`, or `a64_b` in other
-projects), not `A-only`. Candidate, not tried yet: LineageOS 18.1 (Android 11) GSI, build 20240121 `a64_bvS`.
+projects), not `A-only`. LineageOS 18.1 (Android 11) GSI, build 20240121 `a64_bvS`, starts on the tablet (2026-12-30).
 
 ## Steps
 
@@ -33,7 +33,10 @@ projects), not `A-only`. Candidate, not tried yet: LineageOS 18.1 (Android 11) G
 - [x] Parent screen shows whether storage is encrypted
 - [x] [Storage encryption](ENCRYPTION.md) on the clean system, and what it costs in speed
 - [x] A clean Android 9 system (phhusson treble v123, no Google apps) starts on the tablet
-- [ ] Try Wi-Fi, sound, both cameras, rotation and sleep on that system
+- [x] An Android 11 system (LineageOS 18.1 GSI) starts on the tablet; Wi-Fi, the back camera and rotation work
+- [ ] On Android 11: sound by ear, the front camera and sleep
+- [ ] The whole [CogNova](COGNOVA.md) layer on Android 11: so far the home app; still open are the colours, names, start animation and real chip sizes
+- [ ] Storage encryption on Android 11
 - [x] A current browser (Firefox) and learning apps for children (GCompris, and a Learn page with free sites)
 - [x] YouTube and the learning sites tried in Firefox, with the internet of a computer over USB
 - [ ] The same over the tablet's own Wi-Fi, and the sound by ear

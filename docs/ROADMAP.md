@@ -13,8 +13,10 @@
 Keep the vendor's kernel and drivers, and replace what sits on top. A ROM built from source is not
 planned: there is no kernel source or device tree for this tablet.
 
-A generic system image (GSI) of Android 12 or newer is unlikely to run (kernel 3.18 without the BPF
-syscall). An Android 10 `arm32_binder64` A-only GSI may be worth a try later.
+A generic system image (GSI) of Android 12 or newer is unlikely to run well (kernel 3.18 without the BPF
+syscall). Android 11 still has a path for such kernels. The kernel mounts `system` as the root folder, so the
+image has to be the `ab` kind for 32-bit with a 64-bit binder (`arm32_binder64-ab`, or `a64_b` in other
+projects), not `A-only`. Candidate, not tried yet: LineageOS 18.1 (Android 11) GSI, build 20240121 `a64_bvS`.
 
 ## Steps
 

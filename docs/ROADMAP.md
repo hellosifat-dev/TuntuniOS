@@ -30,7 +30,11 @@ syscall). An Android 10 `arm32_binder64` A-only GSI may be worth a try later.
 - [ ] Clean system image: remove the data-collecting updater, ad and factory apps and the faked specs
 - [x] Parent screen shows whether storage is encrypted
 - [ ] [Storage encryption](ENCRYPTION.md) in that image, and check what it costs in speed
-- [ ] Boot animation and wallpaper
-- [ ] Unlock and flash, only after the backup has been checked
+- [x] A clean Android 9 system (phhusson treble v123, no Google apps) starts on the tablet
+- [ ] Try Wi-Fi, sound, both cameras, rotation and sleep on that system
+- [ ] Its own identity on top of that system, in the manner of
+  [Pocket Linux](https://github.com/hellosifat-dev/pocketlinux-m13): boot logo, start animation, name and
+  version, wallpaper, and a page with the real state of the device. Grown-up in look, simple to use by touch.
+  The boot logo is written (`scripts/make_logo.py`)
 - [x] Guides for installing, contributing and adding a device
 - [ ] Computers: try the app on an Android PC system, then decide about a Linux edition

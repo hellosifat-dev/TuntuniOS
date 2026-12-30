@@ -30,6 +30,8 @@ Read from one unit with adb and the MediaTek preloader on 2026-12-30.
 
 ## Things to remove
 
+The list for `scripts/remove_apps.py`: [xpad-air-6.apps.txt](xpad-air-6.apps.txt).
+
 - `com.adups.fota` 5.28 ("Wireless Update"). Adups' updater was
   [caught in 2016](https://www.malwarebytes.com/blog/news/2016/11/mobile-menace-monday-adups-old-and-new)
   sending SMS, contacts and call logs away. What this version sends has not been checked.

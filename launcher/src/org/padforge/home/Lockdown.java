@@ -10,6 +10,7 @@ import android.content.IntentFilter;
 import android.os.SystemClock;
 import android.os.UserManager;
 
+import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -22,6 +23,8 @@ final class Lockdown {
             UserManager.DISALLOW_UNINSTALL_APPS,
             UserManager.DISALLOW_SAFE_BOOT,
             UserManager.DISALLOW_ADD_USER,
+            // Changing the date would hand out a new day's screen time.
+            UserManager.DISALLOW_CONFIG_DATE_TIME,
     };
 
     // Ending the lock can bounce the home screen to the front for a moment. It must not
@@ -42,6 +45,7 @@ final class Lockdown {
         context.getSharedPreferences("lock", Context.MODE_PRIVATE)
                 .edit().putBoolean("child_lock", on).apply();
         if (on) apply(context); else release(context);
+        TimeKeeper.sync(context);
     }
 
     /** Brings Android's policy in line with the allowed apps. Safe to call often. */
@@ -50,7 +54,8 @@ final class Lockdown {
         DevicePolicyManager policy = policy(context);
         ComponentName admin = admin(context);
 
-        Set<String> packages = Apps.allowed(context);
+        // With today's time used up, only PadForge itself may run.
+        Set<String> packages = TimeLimit.isUp(context) ? new HashSet<>() : Apps.allowed(context);
         packages.add(context.getPackageName());
         policy.setLockTaskPackages(admin, packages.toArray(new String[0]));
         // Home, the clock and battery, and the power menu. Notifications stay shut. The screen

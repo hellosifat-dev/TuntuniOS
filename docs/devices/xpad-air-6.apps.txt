@@ -1,0 +1,29 @@
+# Preinstalled apps to switch off on the XPad Air 6, for scripts/remove_apps.py.
+# One package per line. Nothing is deleted, and --restore switches them back on.
+# Not tried on the tablet yet.
+
+# Sends data home
+com.adups.fota                  # "Wireless Update", Adups
+com.baidu.map.location          # Baidu network location
+
+# Test and factory tools
+com.example                     # auto dialer
+com.shcy.agingtest              # ageing test
+com.mediatek.factorymode        # factory test
+com.mediatek.engineermode       # engineer menu
+com.mediatek.mtklogger          # system logger
+com.mediatek.ygps               # GPS test
+com.mediatek.emcamera           # camera test
+com.mediatek.mdmlsample         # modem log sample
+com.mediatek.lbs.em2.ui         # location engineer menu
+
+# Social apps and games put there by the maker
+com.zhiliaoapp.musically.go     # TikTok Lite
+com.instagram.android
+com.facebook.katana
+com.js.jeweltreelite
+com.rovio.angrybirdsspace.ads
+com.dotgears.flappybird
+com.kiloo.subwaysurf
+com.ashley.wake.up
+dk.logisoft.airattack

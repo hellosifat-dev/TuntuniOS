@@ -44,7 +44,32 @@ With the lock on:
 - only the allowed apps open
 - the notification panel stays shut
 - apps cannot be installed or removed, and safe mode and new users are blocked
+- the date and time cannot be changed
 - it is still locked after a restart
+
+## Daily time limit
+
+**Parents** > **Daily time**: no limit, or 15 minutes to 3 hours. It works only while the child lock is on.
+
+- counted: time with the screen on; not the parent screen or the lock screen
+- counting starts when a limit is set, and starts over each day
+- with 5 minutes left a message says so; at zero the apps close and the home screen says the day is done
+- **Parents** > **15 more minutes today** opens them again
+
+The day is judged by the device's date, so a device that forgets the date when its battery runs out
+starts the count again.
+
+## Switch off preinstalled apps
+
+Optional. Cheap devices often come with updaters that send data home, factory test tools and games.
+Make a list of packages like [the one for the XPad Air 6](devices/xpad-air-6.apps.txt), then, with the
+child lock off and Python on the computer:
+
+```powershell
+python scripts/remove_apps.py docs/devices/xpad-air-6.apps.txt
+```
+
+Nothing is deleted. Add `--restore` to switch them back on.
 
 ## Passwords
 

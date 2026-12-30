@@ -33,6 +33,18 @@ public class ParentActivity extends Activity {
         if (lock.isSet()) askPin(); else if (lock.isRemoved()) showScreen(); else makePin();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        TimeKeeper.parentOpen = true;
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        TimeKeeper.parentOpen = false;
+    }
+
     /** Lock again as soon as the parent leaves. */
     @Override
     protected void onStop() {
@@ -181,6 +193,49 @@ public class ParentActivity extends Activity {
         });
         list.addView(lockSwitch);
         list.addView(about);
+        addDailyTime(list);
+    }
+
+    private void addDailyTime(LinearLayout list) {
+        int minutes = TimeLimit.minutes(this);
+        list.addView(action(getString(R.string.time_daily, timeName(minutes)), this::chooseTime));
+        list.addView(line());
+        if (minutes == 0) return;
+        TextView used = Ui.text(this, getString(R.string.time_used,
+                (int) (TimeLimit.used(this) / TimeLimit.MINUTE),
+                (int) (TimeLimit.allowance(this) / TimeLimit.MINUTE)), 16, R.color.quiet);
+        used.setPadding(0, Ui.dp(this, 12), 0, 0);
+        list.addView(used);
+        list.addView(action(R.string.time_more, () -> {
+            TimeLimit.giveMore(this, 15);
+            Lockdown.apply(this);
+            showScreen();
+        }));
+        list.addView(line());
+    }
+
+    private String timeName(int minutes) {
+        return minutes == 0 ? getString(R.string.time_no_limit) : getString(R.string.time_minutes, minutes);
+    }
+
+    private void chooseTime() {
+        int[] choices = TimeLimit.CHOICES;
+        String[] names = new String[choices.length];
+        int current = 0;
+        for (int i = 0; i < choices.length; i++) {
+            names[i] = timeName(choices[i]);
+            if (choices[i] == TimeLimit.minutes(this)) current = i;
+        }
+        new AlertDialog.Builder(this)
+                .setSingleChoiceItems(names, current, (dialog, which) -> {
+                    TimeLimit.setMinutes(this, choices[which]);
+                    Lockdown.apply(this);
+                    TimeKeeper.sync(this);
+                    dialog.dismiss();
+                    showScreen();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     private void confirmRemovePin() {
@@ -214,7 +269,11 @@ public class ParentActivity extends Activity {
     }
 
     private TextView action(int label, Runnable run) {
-        TextView row = Ui.text(this, getString(label), 18, R.color.blue);
+        return action(getString(label), run);
+    }
+
+    private TextView action(String label, Runnable run) {
+        TextView row = Ui.text(this, label, 18, R.color.blue);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinHeight(Ui.dp(this, 64));
         row.setBackgroundResource(R.drawable.tile);

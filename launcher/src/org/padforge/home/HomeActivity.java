@@ -27,7 +27,10 @@ public class HomeActivity extends Activity {
     private final List<Apps.Entry> shown = new ArrayList<>();
     private final IconAdapter adapter = new IconAdapter();
     private View empty;
+    private View timeUp;
+    private GridView grid;
     private TextView date;
+    private TextView left;
     private ClockView clock;
 
     @Override
@@ -49,9 +52,13 @@ public class HomeActivity extends Activity {
         date = Ui.text(this, "", 18, R.color.quiet);
         date.setGravity(Gravity.CENTER);
         top.addView(date);
+        left = Ui.text(this, "", 18, R.color.quiet);
+        left.setGravity(Gravity.CENTER);
+        left.setPadding(0, Ui.dp(this, 4), 0, 0);
+        top.addView(left);
 
         FrameLayout apps = new FrameLayout(this);
-        GridView grid = new GridView(this);
+        grid = new GridView(this);
         grid.setNumColumns(GridView.AUTO_FIT);
         grid.setColumnWidth(Ui.dp(this, 140));
         grid.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
@@ -65,6 +72,9 @@ public class HomeActivity extends Activity {
         apps.addView(grid);
         empty = emptyState();
         apps.addView(empty, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        timeUp = timeUpState();
+        apps.addView(timeUp, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
 
         LinearLayout content = new LinearLayout(this);
@@ -100,8 +110,6 @@ public class HomeActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        String pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM");
-        date.setText(DateFormat.format(pattern, new Date()));
         clock.refresh();
         Set<String> allowed = Apps.allowed(this);
         shown.clear();
@@ -109,8 +117,33 @@ public class HomeActivity extends Activity {
             if (allowed.contains(entry.packageName)) shown.add(entry);
         }
         adapter.notifyDataSetChanged();
-        empty.setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
+        showTime();
         Lockdown.hold(this);
+        TimeKeeper.sync(this);
+        TimeKeeper.changed = this::showTime;
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        TimeKeeper.changed = null;
+    }
+
+    /** The date, and the apps or nothing left for today. A new day can begin while this shows. */
+    private void showTime() {
+        String pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM");
+        date.setText(DateFormat.format(pattern, new Date()));
+        boolean up = TimeLimit.isUp(this);
+        long millis = TimeLimit.left(this);
+        boolean limited = Lockdown.isOn(this) && millis != Long.MAX_VALUE && !up;
+        left.setVisibility(limited ? View.VISIBLE : View.GONE);
+        if (limited) {
+            int minutes = (int) ((millis + TimeLimit.MINUTE - 1) / TimeLimit.MINUTE);
+            left.setText(getString(R.string.time_left, minutes));
+        }
+        timeUp.setVisibility(up ? View.VISIBLE : View.GONE);
+        grid.setVisibility(up ? View.GONE : View.VISIBLE);
+        empty.setVisibility(!up && shown.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     /** The Home button. */
@@ -131,6 +164,20 @@ public class HomeActivity extends Activity {
     private void open(Apps.Entry entry) {
         Intent intent = getPackageManager().getLaunchIntentForPackage(entry.packageName);
         if (intent != null) startActivity(intent);
+    }
+
+    private View timeUpState() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        TextView title = Ui.text(this, getString(R.string.time_up), 30, R.color.ink);
+        title.setGravity(Gravity.CENTER);
+        box.addView(title);
+        TextView tomorrow = Ui.text(this, getString(R.string.time_up_more), 18, R.color.quiet);
+        tomorrow.setGravity(Gravity.CENTER);
+        tomorrow.setPadding(0, Ui.dp(this, 12), 0, 0);
+        box.addView(tomorrow);
+        return box;
     }
 
     private View emptyState() {

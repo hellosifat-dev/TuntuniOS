@@ -20,9 +20,10 @@ A small home screen app (`launcher/`), in English and Bangla:
 - passwords only if you want them: the parent PIN and the screen password are both [optional](docs/INSTALL.md#passwords)
 - the device's real memory and storage, read from the kernel, and whether storage is [encrypted](docs/ENCRYPTION.md)
 - a child lock: only the allowed apps, no notification panel, no installing, also after a restart
+- a [daily time limit](docs/INSTALL.md#daily-time-limit): the apps close when the day's minutes are used
 - one plain [theme](docs/THEME.md), in portrait and landscape
 
-**The lock has to be set up once from a computer**: see [install](docs/INSTALL.md), and read its warnings first. There is no time limit yet. Version 0.1 has been tried on an Android 17 emulator, not yet on a real device or on Android 9.
+**The lock has to be set up once from a computer**: see [install](docs/INSTALL.md), and read its warnings first. Version 0.1 has been tried on an Android 17 emulator, not yet on a real device or on Android 9.
 
 ### Build
 
@@ -44,7 +45,7 @@ Needs Android 9 (API 28) or newer.
 
 ## Firmware
 
-Never commit or share a firmware dump. It contains the device's IMEI and calibration data, and the vendor's code is not open source. `.gitignore` excludes `backup/` and image files.
+[Back up before you change anything](docs/BACKUP.md), and never commit or share a firmware dump. It contains the device's IMEI and calibration data, and the vendor's code is not open source. `.gitignore` excludes `backup/` and image files.
 
 ## Help
 

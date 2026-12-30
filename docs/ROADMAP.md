@@ -23,7 +23,7 @@ syscall). An Android 10 `arm32_binder64` A-only GSI may be worth a try later.
 - [x] The [theme](THEME.md), applied to the home screen
 - [ ] Back up the stock firmware and check the backup
 - [ ] Test PadForge Home on the tablet
-- [ ] Daily time limit
+- [x] Daily time limit (tried on an emulator)
 - [x] Child lock for any Android device: allowed apps only, no notification panel, no installing
 - [ ] A signed release that others can install without building
 - [ ] A build script for Linux and macOS

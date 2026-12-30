@@ -33,6 +33,16 @@
     <string name="child_lock_unavailable">বাচ্চা-লকের জন্য কম্পিউটার থেকে একবার সেটআপ করতে হবে। PadForge-এর ইনস্টল গাইড দেখুন।</string>
     <string name="give_up_control">ডিভাইসের নিয়ন্ত্রণ ছেড়ে দিন</string>
     <string name="give_up_control_confirm">কম্পিউটার থেকে আবার সেটআপ না করা পর্যন্ত PadForge এই ডিভাইস লক করতে পারবে না।</string>
+    <string name="time_daily">দিনে সময়: %1$s</string>
+    <string name="time_no_limit">সীমা নেই</string>
+    <string name="time_minutes">%1$d মিনিট</string>
+    <string name="time_used">আজ চলেছে %2$d মিনিটের মধ্যে %1$d মিনিট। বাচ্চা-লক চালু থাকলে গোনা হয়।</string>
+    <string name="time_more">আজ আরও ১৫ মিনিট</string>
+    <string name="time_left">আজ আর %1$d মিনিট বাকি</string>
+    <string name="time_up">আজকের সময় শেষ</string>
+    <string name="time_up_more">কাল আবার দেখা হবে!</string>
+    <string name="time_soon">আর ৫ মিনিট বাকি</string>
+    <string name="time_counting">সময় গোনা হচ্ছে</string>
     <string name="erase">মুছুন</string>
     <string name="done">হয়ে গেছে</string>
 </resources>

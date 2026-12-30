@@ -1,0 +1,15 @@
+# Firmware dumps hold IMEI and calibration data, and vendor code is not ours to share.
+backup/
+*.img
+*.bin
+
+# Third-party tools and raw data read from a real device
+tools/
+docs/device-raw/
+*.log
+
+# Build output and keys
+launcher/build/
+*.apk
+*.idsig
+*.keystore

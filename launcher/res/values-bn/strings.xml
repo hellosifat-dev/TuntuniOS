@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">হ্যালো!</string>
+    <string name="parents">অভিভাবক</string>
+    <string name="no_apps">এখনো কোনো অ্যাপ নেই। অভিভাবক যোগ করতে পারবেন।</string>
+    <string name="add_apps">অ্যাপ যোগ করুন</string>
+    <string name="allowed_apps">বাচ্চা যেসব অ্যাপ খুলতে পারবে</string>
+    <string name="android_settings">Android সেটিংস</string>
+    <string name="home_settings">হোম অ্যাপ বাছুন</string>
+    <string name="change_pin">PIN বদলান</string>
+    <string name="pin_new">অভিভাবকের PIN বানান (অন্তত ৪ অঙ্ক)</string>
+    <string name="pin_again">PIN আবার লিখুন</string>
+    <string name="pin_enter">অভিভাবকের PIN</string>
+    <string name="pin_short">অন্তত ৪ অঙ্ক দিন</string>
+    <string name="pin_mismatch">দুটো PIN মেলেনি</string>
+    <string name="pin_wrong">ভুল PIN</string>
+    <string name="pin_wait">অনেকবার ভুল হয়েছে। %1$d সেকেন্ড অপেক্ষা করুন।</string>
+    <string name="ok">ঠিক আছে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="about_device">এই ডিভাইসে আসলে যা আছে</string>
+    <string name="facts">Android %1$s (API %2$d)\nমেমরি: %3$s\nস্টোরেজ: %5$s-এর মধ্যে %4$s খালি</string>
+</resources>

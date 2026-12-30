@@ -45,7 +45,8 @@ These two apps are not in this repository. Get them from F-Droid, compare the SH
 | Firefox, built by F-Droid (Fennec) 162.0.1 | `org.mozilla.fennec_fdroid_1620100.apk` | today's web; the home screen shows it as Browser and hides the old one |
 | GCompris 26.2 | `net.gcompris.full_260200.apk` | learning games for ages 2 to 10, without internet |
 
-The home app adds two entries: **YouTube**, which opens the site in Firefox, and **Learn**, a page with GCompris and free sites (Khan Academy in English and Bangla, PhET, Scratch, PBS Kids, NASA Space Place, YouTube Kids). Without Firefox they open in whatever browser there is.
+The home app adds two entries: **YouTube**, which opens the site in Firefox, and **Learn**, a page with GCompris and free sites (Khan Academy in English and Bangla, PhET, Scratch, PBS Kids, NASA Space Place). Without Firefox they open in whatever browser there is.
+YouTube Kids is left out: in a mobile browser its address leads only to a page about the service.
 
 GCompris asks for access to photos and files. Its games also work when the answer is no. It crashed once when the look was changed while it was still starting; changing it later did no harm.
 

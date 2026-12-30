@@ -38,7 +38,6 @@ public final class LearnActivity extends Activity {
         site(places, R.string.scratch, R.string.scratch_about, "https://scratch.mit.edu/");
         site(places, R.string.pbs, R.string.pbs_about, "https://pbskids.org/");
         site(places, R.string.nasa, R.string.nasa_about, "https://spaceplace.nasa.gov/");
-        site(places, R.string.youtube_kids, R.string.youtube_kids_about, "https://www.youtubekids.com/");
         page.addView(places, new LinearLayout.LayoutParams(-1, -2));
 
         ScrollView scroll = new ScrollView(this);

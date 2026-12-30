@@ -33,7 +33,8 @@ syscall). An Android 10 `arm32_binder64` A-only GSI may be worth a try later.
 - [x] A clean Android 9 system (phhusson treble v123, no Google apps) starts on the tablet
 - [ ] Try Wi-Fi, sound, both cameras, rotation and sleep on that system
 - [x] A current browser (Firefox) and learning apps for children (GCompris, and a Learn page with free sites)
-- [ ] Try YouTube and the learning sites on the tablet's own Wi-Fi
+- [x] YouTube and the learning sites tried in Firefox, with the internet of a computer over USB
+- [ ] The same over the tablet's own Wi-Fi, and the sound by ear
 - [x] Its own identity on top of that system, in the manner of
   [Pocket Linux](https://github.com/hellosifat-dev/pocketlinux-m13): boot logo, start animation, name and
   version, wallpaper, and a page with the real state of the device. Grown-up in look, simple to use by touch.

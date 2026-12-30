@@ -23,6 +23,7 @@ Read from one unit with adb and the MediaTek preloader on 2026-12-30.
 - Build `XPad Air 6_APK_20250306-193916`, signed with `test-keys`
 - Security patch 2020-11-05 (vendor 2019-01-05)
 - `/data` is not encrypted
+- dm-verity is enforcing (verified boot state `green`), so a changed `system` needs it turned off
 - Treble on, vendor API 28, separate `system` and `vendor`, no A/B, no `vbmeta`
 - Bootloader locked, OEM unlocking supported
 - Secure boot, serial link auth and download agent auth are all off in the preloader

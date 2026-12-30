@@ -18,6 +18,10 @@
     <string name="cancel">বাতিল</string>
     <string name="about_device">এই ডিভাইসে আসলে যা আছে</string>
     <string name="facts">Android %1$s (API %2$d)\nমেমরি: %3$s\nস্টোরেজ: %5$s-এর মধ্যে %4$s খালি</string>
+    <string name="encryption_on">স্টোরেজ এনক্রিপশন: চালু</string>
+    <string name="encryption_default_key">স্টোরেজ এনক্রিপশন: চালু, তবে ট্যাব চালু করতে কোনো পাসওয়ার্ড লাগে না</string>
+    <string name="encryption_off">স্টোরেজ এনক্রিপশন: বন্ধ</string>
+    <string name="encryption_unsupported">স্টোরেজ এনক্রিপশন: এই ডিভাইসে নেই</string>
     <string name="erase">মুছুন</string>
     <string name="done">হয়ে গেছে</string>
 </resources>

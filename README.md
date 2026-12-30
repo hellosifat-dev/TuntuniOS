@@ -17,7 +17,7 @@ A small home screen app (`launcher/`), in English and Bangla:
 
 - a clock face a child can learn to read, and large icons for only the apps a parent has allowed
 - a parent screen behind a number pad PIN, stored as a salted PBKDF2 hash
-- the device's real memory and storage, read from the kernel
+- the device's real memory and storage, read from the kernel, and whether storage is [encrypted](docs/ENCRYPTION.md)
 - one plain [theme](docs/THEME.md), in portrait and landscape
 
 **It is not a lock yet.** A child can still reach Android settings from the notification shade, and there is no time limit. Both are on the [roadmap](docs/ROADMAP.md). Version 0.1 has been tried on an Android 17 emulator at the tablet's screen size, not yet on the tablet or on Android 9.

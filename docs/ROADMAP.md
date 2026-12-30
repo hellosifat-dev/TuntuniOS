@@ -26,7 +26,8 @@ syscall). An Android 10 `arm32_binder64` A-only GSI may be worth a try later.
 - [ ] Daily time limit
 - [ ] Device owner mode: block installs, the notification shade and leaving the home screen
 - [ ] Clean system image: remove the data-collecting updater, ad and factory apps and the faked specs
-- [ ] Storage encryption in that image, and check what it costs in speed
+- [x] Parent screen shows whether storage is encrypted
+- [ ] [Storage encryption](ENCRYPTION.md) in that image, and check what it costs in speed
 - [ ] Boot animation and wallpaper
 - [ ] Unlock and flash, only after the backup has been checked
 - [ ] A guide for adding another device

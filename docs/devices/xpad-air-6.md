@@ -43,5 +43,5 @@ The list for `scripts/remove_apps.py`: [xpad-air-6.apps.txt](xpad-air-6.apps.txt
 
 - [ ] Home app
 - [ ] Child lock
-- [ ] Firmware backup
+- [x] Firmware backup, 2026-12-30 ([how](../BACKUP.md)); restoring not tried
 - [ ] System image

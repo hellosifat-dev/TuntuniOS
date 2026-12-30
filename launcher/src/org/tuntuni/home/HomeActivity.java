@@ -1,4 +1,4 @@
-package org.padforge.home;
+package org.tuntuni.home;
 
 import android.app.Activity;
 import android.content.Intent;

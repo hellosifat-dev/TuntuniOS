@@ -18,23 +18,23 @@ and what happened.
 debugging, connect it, and run:
 
 ```powershell
-adb install -r launcher\build\padforge-home.apk
+adb install -r launcher\build\tuntuni-home.apk
 ```
 
 ## 2. Choose the apps
 
-Open PadForge Home, tap **Parents**, make a PIN (or choose **Without a PIN**) and switch on the apps a child
-may open. Press the Home button and choose PadForge Home as the home app.
+Open Tuntuni Home, tap **Parents**, make a PIN (or choose **Without a PIN**) and switch on the apps a child
+may open. Press the Home button and choose Tuntuni Home as the home app.
 
 ## 3. Turn on the child lock
 
-Without it a child can still leave PadForge.
+Without it a child can still leave Tuntuni.
 
 Android only lets an app take control of a device that has **no accounts** on it. Remove them in
 Settings > Accounts, or do this right after a factory reset, before signing in anywhere. Then:
 
 ```powershell
-adb shell dpm set-device-owner org.padforge.home/.AdminReceiver
+adb shell dpm set-device-owner org.tuntuni.home/.AdminReceiver
 ```
 
 Open **Parents** and switch on **Child lock**. Then turn USB debugging off.

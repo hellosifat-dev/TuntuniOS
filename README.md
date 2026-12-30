@@ -1,12 +1,14 @@
-# PadForge
+# Tuntuni OS
 
 A clean, calm, open source system that turns a spare device into a children's device. Android first; [the design](docs/DESIGN.md) says how far it reaches.
+
+The name is the tailorbird (টুনটুনি, *tuntuni*), the small, clever hero of Bengali children's stories.
 
 **Status: early.** There is a home screen app with a child lock, and research on one tablet. There is no flashable system image yet, and computers are not supported yet.
 
 বাংলায়: পড়ে থাকা বা সস্তা ডিভাইসকে বাচ্চাদের জন্য পরিষ্কার, সাধারণ আর নিরাপদ একটা ডিভাইস বানানোর ওপেন সোর্স প্রজেক্ট। আগে Android, পরে কম্পিউটার। কাজ সবে শুরু।
 
-## PadForge Home
+## Tuntuni Home
 
 A small home screen app (`launcher/`), in English and Bangla:
 
@@ -34,7 +36,7 @@ Windows PowerShell, a JDK (11 or newer) and the Android SDK. No Gradle and no do
 ```
 
 ```powershell
-adb install -r launcher\build\padforge-home.apk
+adb install -r launcher\build\tuntuni-home.apk
 ```
 
 Needs Android 9 (API 28) or newer.

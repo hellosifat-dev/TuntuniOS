@@ -1,4 +1,4 @@
-package org.padforge.home;
+package org.tuntuni.home;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

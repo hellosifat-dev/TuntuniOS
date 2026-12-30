@@ -30,9 +30,9 @@
     <string name="encryption_unsupported">স্টোরেজ এনক্রিপশন: এই ডিভাইসে নেই</string>
     <string name="child_lock">বাচ্চা-লক</string>
     <string name="child_lock_about">শুধু অনুমোদিত অ্যাপ খুলবে। নোটিফিকেশন প্যানেল বন্ধ থাকবে, অ্যাপ ইনস্টল বা মোছা যাবে না।</string>
-    <string name="child_lock_unavailable">বাচ্চা-লকের জন্য কম্পিউটার থেকে একবার সেটআপ করতে হবে। PadForge-এর ইনস্টল গাইড দেখুন।</string>
+    <string name="child_lock_unavailable">বাচ্চা-লকের জন্য কম্পিউটার থেকে একবার সেটআপ করতে হবে। টুনটুনি-র ইনস্টল গাইড দেখুন।</string>
     <string name="give_up_control">ডিভাইসের নিয়ন্ত্রণ ছেড়ে দিন</string>
-    <string name="give_up_control_confirm">কম্পিউটার থেকে আবার সেটআপ না করা পর্যন্ত PadForge এই ডিভাইস লক করতে পারবে না।</string>
+    <string name="give_up_control_confirm">কম্পিউটার থেকে আবার সেটআপ না করা পর্যন্ত টুনটুনি এই ডিভাইস লক করতে পারবে না।</string>
     <string name="time_daily">দিনে সময়: %1$s</string>
     <string name="time_no_limit">সীমা নেই</string>
     <string name="time_minutes">%1$d মিনিট</string>

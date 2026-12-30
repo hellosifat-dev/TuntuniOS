@@ -71,8 +71,12 @@ def main():
     args = parser.parse_args()
     skip = set(args.skip.split(","))
 
-    with open(os.path.join(args.folder, "gpt.bin"), "rb") as file:
-        wanted = [(n, s) for n, s in partitions(file.read()) if n not in skip]
+    try:
+        with open(os.path.join(args.folder, "gpt.bin"), "rb") as file:
+            wanted = [(n, s) for n, s in partitions(file.read()) if n not in skip]
+    except (OSError, ValueError, struct.error) as error:
+        print("FAIL: no partition table to check against (%s). Do not flash anything." % error)
+        return 1
     wanted += [("boot1", None), ("boot2", None)]  # not in the table
 
     problems, checked = [], []

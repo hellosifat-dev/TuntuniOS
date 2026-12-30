@@ -1,6 +1,6 @@
 # One system for many devices
 
-The goal: anyone can turn a spare device or computer into a children's device. PadForge is built in
+The goal: anyone can turn a spare device or computer into a children's device. Tuntuni OS is built in
 layers, so that most of it does not depend on the hardware.
 
 | Layer | What it does | What it needs | State |

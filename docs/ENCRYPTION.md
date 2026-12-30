@@ -14,7 +14,7 @@ The stock system is **not encrypted** (`ro.crypto.state` is `unencrypted`). Andr
 encryption, and file-based encryption where the kernel and vendor partition support it. Which one this
 tablet's `fstab` allows is not known yet; it will be read from the firmware backup.
 
-The plan is to turn it on in the PadForge image, at first boot, with `forceencrypt=` or `fileencryption=`
+The plan is to turn it on in the Tuntuni image, at first boot, with `forceencrypt=` or `fileencryption=`
 on the `userdata` line of `fstab`. Turning it on in the stock system now would be lost, because unlocking
 the bootloader erases `/data`.
 
@@ -33,4 +33,4 @@ guessed by someone determined.
 - Full-disk or file-based, decided by what the tablet supports
 - How much slower storage gets on this processor: to be measured
 
-PadForge Home shows the current state on the parent screen.
+Tuntuni Home shows the current state on the parent screen.

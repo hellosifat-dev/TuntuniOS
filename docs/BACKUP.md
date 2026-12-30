@@ -3,8 +3,8 @@
 Do this before anything is unlocked or flashed. It is written for MediaTek devices and uses
 [mtkclient](https://github.com/bkerler/mtkclient), which you install from its own repository.
 
-**Status:** not finished on the first tablet yet, and restoring has not been tried. The check script
-has been tested on made-up backups.
+**Status:** on 2026-12-30 a full backup of the first tablet passed the check, and a second read of
+everything except `vendor` and `system` matched it byte for byte. **Restoring has not been tried.**
 
 **The backup is private.** It holds the device's IMEI and calibration data. Never commit or share it.
 
@@ -27,6 +27,24 @@ python mtk.py rf backup/boot2.bin --parttype boot2
 
 `userdata` is left out: it is your files, and unlocking the bootloader erases it anyway. `boot1` holds
 the preloader, the first code the device runs.
+
+Afterwards unplug the cable and turn the device on again.
+
+## If reads fail
+
+On the first tablet (Windows, run with `--serialport DETECT --stock`) three things went wrong inside
+the tool's serial handling, not on the device:
+
+- **The download agent changed USB port** (`0e8d:2000` to `0e8d:2001`) a little after it started,
+  while mtkclient kept writing to the old one. It did not do this every time.
+- **`Cannot configure port`:** pyserial reconfigures the whole port whenever a read timeout changes,
+  and the agent does not answer that while it is sending. Setting only the timeouts
+  (`SetCommTimeouts`) avoids it.
+- **`USB read failed mid-packet`, and files cut short at 64 KB:** `seriallib.py` waits only 0.25 s for
+  the data of a packet. Letting it wait 10 s read every remaining partition.
+
+A failed partition does not need a restart: the agent keeps running, and the partition can be read
+again with `python mtk.py r <name> <file>`.
 
 ## Check it
 

@@ -1,4 +1,4 @@
-package org.padforge.home;
+package org.tuntuni.home;
 
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * The child lock. It works on any Android device where PadForge has been made the device
+ * The child lock. It works on any Android device where Tuntuni has been made the device
  * owner, without root or an unlocked bootloader.
  */
 final class Lockdown {
@@ -54,7 +54,7 @@ final class Lockdown {
         DevicePolicyManager policy = policy(context);
         ComponentName admin = admin(context);
 
-        // With today's time used up, only PadForge itself may run.
+        // With today's time used up, only Tuntuni itself may run.
         Set<String> packages = TimeLimit.isUp(context) ? new HashSet<>() : Apps.allowed(context);
         packages.add(context.getPackageName());
         policy.setLockTaskPackages(admin, packages.toArray(new String[0]));
@@ -98,7 +98,7 @@ final class Lockdown {
         }
     }
 
-    /** Gives up device ownership, after which PadForge can be uninstalled. */
+    /** Gives up device ownership, after which Tuntuni can be uninstalled. */
     @SuppressWarnings("deprecation")
     static void giveUp(Activity activity) {
         stepOut(activity);

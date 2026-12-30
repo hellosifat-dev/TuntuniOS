@@ -1,4 +1,4 @@
-package org.padforge.home;
+package org.tuntuni.home;
 
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;

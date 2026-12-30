@@ -1,4 +1,4 @@
-# Builds PadForge Home with the Android SDK command-line tools only: no Gradle, no downloads.
+# Builds Tuntuni Home with the Android SDK command-line tools only: no Gradle, no downloads.
 # Needs: a JDK (11 or newer) and an Android SDK with build-tools and a platform (API 34 or newer).
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
@@ -33,7 +33,7 @@ Invoke-Step "$tools\zipalign.exe" -p -f 4 build\unsigned.apk build\aligned.apk
 $key = Join-Path $PSScriptRoot 'debug.keystore'
 if (-not (Test-Path $key)) {
     Invoke-Step "$jdk\keytool.exe" -genkeypair -keystore $key -storepass android -keypass android `
-        -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=PadForge debug'
+        -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Tuntuni debug'
 }
-Invoke-Step "$tools\apksigner.bat" sign --ks $key --ks-pass pass:android --out build\padforge-home.apk build\aligned.apk
-"Built build\padforge-home.apk"
+Invoke-Step "$tools\apksigner.bat" sign --ks $key --ks-pass pass:android --out build\tuntuni-home.apk build\aligned.apk
+"Built build\tuntuni-home.apk"

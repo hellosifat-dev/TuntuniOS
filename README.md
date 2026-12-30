@@ -12,7 +12,7 @@ The name is the tailorbird (টুনটুনি, *tuntuni*), the small, clever
 
 The grown-up edition: the same clean Android underneath, with its own start logo and animation, home screen, colours and name.
 
-- `home/`: the home screen (clock, five apps, a list of all apps with search) and a page with the tablet's real figures
+- `home/`: the home screen (clock, five apps, a list of all apps with search), a Learn page for children, and a page with the tablet's real figures
 - `theme/`: a light and a dark look for Settings, the notification panel, dialogs, keyboard and built-in apps, with one set of icons
 - `system/`: what is added to the system partition, and the script that puts it there
 - `scripts/make_logo.py`, `scripts/make_animation.py`: the start logo and animation

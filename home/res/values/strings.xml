@@ -43,4 +43,22 @@
     <string name="android_version">Android %1$s</string>
     <string name="look_dark">Dark look</string>
     <string name="look_light">Light look</string>
+    <string name="youtube">YouTube</string>
+    <string name="learn">Learn</string>
+    <string name="games">GCompris</string>
+    <string name="games_about">Learning games for ages 2 to 10. Works without internet.</string>
+    <string name="khan">Khan Academy</string>
+    <string name="khan_about">Maths, science and more, from the first class up.</string>
+    <string name="khan_bangla">খান একাডেমি</string>
+    <string name="khan_bangla_about">The same lessons in Bangla.</string>
+    <string name="phet">PhET</string>
+    <string name="phet_about">Science and maths experiments you can touch.</string>
+    <string name="scratch">Scratch</string>
+    <string name="scratch_about">Make your own games and stories.</string>
+    <string name="pbs">PBS Kids</string>
+    <string name="pbs_about">Games for younger children.</string>
+    <string name="nasa">NASA Space Place</string>
+    <string name="nasa_about">Earth and space, explained simply.</string>
+    <string name="youtube_kids">YouTube Kids</string>
+    <string name="youtube_kids_about">Videos picked for children.</string>
 </resources>

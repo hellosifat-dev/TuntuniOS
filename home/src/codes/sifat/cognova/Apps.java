@@ -19,6 +19,7 @@ import java.util.Map;
 /** The apps on the tablet, and which of them stand on the home screen. */
 final class Apps {
     static final int ON_HOME = 5;
+    private static final String OLD_BROWSER = "org.chromium.webview_shell";
 
     static final class Entry {
         final ComponentName name;
@@ -59,22 +60,29 @@ final class Apps {
         SIGNS.put("com.android.stk", R.drawable.ic_sim);
         SIGNS.put("com.android.quicksearchbox", R.drawable.ic_search);
         SIGNS.put("codes.sifat.cognova", R.drawable.cog);
+        SIGNS.put(VideoActivity.class.getName(), R.drawable.ic_video);
+        SIGNS.put(LearnActivity.class.getName(), R.drawable.ic_learn);
+        SIGNS.put(Sites.BROWSER, R.drawable.ic_browser);
+        NAMES.put(Sites.BROWSER, R.string.browser);
         NAMES.put("org.chromium.webview_shell", R.string.browser);
         NAMES.put("com.android.documentsui", R.string.files);
         NAMES.put("com.android.gallery3d", R.string.photos);
     }
 
     private static final List<String> FIRST = Arrays.asList(
-            "org.chromium.webview_shell", "com.android.camera2", "com.android.gallery3d",
-            "com.android.documentsui", "com.android.settings");
+            Sites.BROWSER, VideoActivity.class.getName(), LearnActivity.class.getName(),
+            "com.android.gallery3d", "com.android.settings", "com.android.camera2");
 
     static List<Entry> all(Context context) {
         PackageManager pm = context.getPackageManager();
         Intent launcher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
         List<Entry> entries = new ArrayList<>();
+        boolean current = Sites.installed(context, Sites.BROWSER);
         for (ResolveInfo info : pm.queryIntentActivities(launcher, 0)) {
             String app = info.activityInfo.packageName;
-            Integer sign = SIGNS.get(app), name = NAMES.get(app);
+            if (current && app.equals(OLD_BROWSER)) continue;     // two would both be called Browser
+            Integer sign = SIGNS.get(info.activityInfo.name), name = NAMES.get(app);
+            if (sign == null) sign = SIGNS.get(app);
             Drawable icon = sign == null ? info.loadIcon(pm) : context.getDrawable(sign);
             String label = name == null ? info.loadLabel(pm).toString() : context.getString(name);
             boolean removable = (info.activityInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) == 0;
@@ -96,7 +104,8 @@ final class Apps {
         for (String name : chosen == null ? FIRST : Arrays.asList(chosen.split("\n"))) {
             if (home.size() == ON_HOME) break;
             for (Entry entry : all) {
-                if (name.equals(entry.name.flattenToString()) || name.equals(entry.name.getPackageName())) {
+                if (name.equals(entry.name.flattenToString()) || name.equals(entry.name.getPackageName())
+                        || name.equals(entry.name.getClassName())) {
                     home.add(entry);
                     break;
                 }

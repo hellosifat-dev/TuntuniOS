@@ -23,6 +23,11 @@
     <string name="encryption_default_key">Storage encryption: on, but with no startup password</string>
     <string name="encryption_off">Storage encryption: off</string>
     <string name="encryption_unsupported">Storage encryption: not available on this device</string>
+    <string name="child_lock">Child lock</string>
+    <string name="child_lock_about">Only the allowed apps open. No notification panel, no installing or removing apps.</string>
+    <string name="child_lock_unavailable">Child lock needs a one-time setup from a computer. See the PadForge install guide.</string>
+    <string name="give_up_control">Give up device control</string>
+    <string name="give_up_control_confirm">PadForge will not be able to lock this device until it is set up again from a computer.</string>
     <string name="erase">Erase</string>
     <string name="done">Done</string>
 </resources>

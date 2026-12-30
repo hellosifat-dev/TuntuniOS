@@ -36,3 +36,10 @@ Read from one unit with adb and the MediaTek preloader on 2026-12-30.
 - `com.baidu.map.location`, a `com.example` auto dialer and several factory test apps
 - Preloaded TikTok, Facebook, Instagram and games
 - The `test-keys` signature: apps signed with those public keys can get system powers
+
+## What has been tried
+
+- [ ] Home app
+- [ ] Child lock
+- [ ] Firmware backup
+- [ ] System image

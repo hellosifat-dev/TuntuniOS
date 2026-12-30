@@ -6,7 +6,7 @@
 - **Clean and minimal.** One calm theme, large targets, little text.
 - **Private.** Device storage encrypted, no tracking, no bundled ad apps.
 - **Honest about hardware.** Fast on 2 GB of memory, and it shows real numbers.
-- **Reusable.** Other people can use it on their own devices. Android tablets come first.
+- **Reusable.** Anyone can use it on their own device or computer. Android comes first; see the [design](DESIGN.md).
 
 ## Approach for the first device
 
@@ -24,10 +24,13 @@ syscall). An Android 10 `arm32_binder64` A-only GSI may be worth a try later.
 - [ ] Back up the stock firmware and check the backup
 - [ ] Test PadForge Home on the tablet
 - [ ] Daily time limit
-- [ ] Device owner mode: block installs, the notification shade and leaving the home screen
+- [x] Child lock for any Android device: allowed apps only, no notification panel, no installing
+- [ ] A signed release that others can install without building
+- [ ] A build script for Linux and macOS
 - [ ] Clean system image: remove the data-collecting updater, ad and factory apps and the faked specs
 - [x] Parent screen shows whether storage is encrypted
 - [ ] [Storage encryption](ENCRYPTION.md) in that image, and check what it costs in speed
 - [ ] Boot animation and wallpaper
 - [ ] Unlock and flash, only after the backup has been checked
-- [ ] A guide for adding another device
+- [x] Guides for installing, contributing and adding a device
+- [ ] Computers: try the app on an Android PC system, then decide about a Linux edition

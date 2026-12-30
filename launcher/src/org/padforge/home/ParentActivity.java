@@ -1,8 +1,10 @@
 package org.padforge.home;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
@@ -19,6 +21,7 @@ import java.util.Set;
 public class ParentActivity extends Activity {
     private ParentLock lock;
     private PinPad pad;
+    private long stayUntil;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -33,7 +36,7 @@ public class ParentActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
-        if (!isChangingConfigurations()) finish();
+        if (!isChangingConfigurations() && SystemClock.elapsedRealtime() > stayUntil) finish();
     }
 
     private void askPin() {
@@ -67,6 +70,7 @@ public class ParentActivity extends Activity {
         list.setPadding(side, side, side, side);
 
         list.addView(Ui.text(this, getString(R.string.parents), 30, R.color.ink));
+        addChildLock(list);
         TextView heading = Ui.text(this, getString(R.string.allowed_apps), 18, R.color.quiet);
         heading.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
         list.addView(heading);
@@ -87,17 +91,25 @@ public class ParentActivity extends Activity {
             list.addView(line());
         }
 
-        list.addView(action(R.string.android_settings, () ->
-                startActivity(new Intent(Settings.ACTION_SETTINGS))));
+        list.addView(action(R.string.android_settings, () -> {
+            Lockdown.stepOut(this);
+            startActivity(new Intent(Settings.ACTION_SETTINGS));
+        }));
         list.addView(line());
-        list.addView(action(R.string.home_settings, () ->
-                startActivity(new Intent(Settings.ACTION_HOME_SETTINGS))));
+        list.addView(action(R.string.home_settings, () -> {
+            Lockdown.stepOut(this);
+            startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
+        }));
         list.addView(line());
         list.addView(action(R.string.change_pin, () -> {
             setContentView(pad);
             makePin(this::showScreen);
         }));
         list.addView(line());
+        if (Lockdown.available(this)) {
+            list.addView(action(R.string.give_up_control, this::confirmGiveUp));
+            list.addView(line());
+        }
 
         TextView about = Ui.text(this, getString(R.string.about_device), 18, R.color.ink);
         about.setPadding(0, side, 0, Ui.dp(this, 8));
@@ -121,6 +133,43 @@ public class ParentActivity extends Activity {
         ScrollView scroll = new ScrollView(this);
         scroll.addView(centre);
         setContentView(scroll);
+    }
+
+    private void addChildLock(LinearLayout list) {
+        TextView about = Ui.text(this, getString(R.string.child_lock_about), 16, R.color.quiet);
+        about.setPadding(0, 0, 0, Ui.dp(this, 24));
+        if (!Lockdown.available(this)) {
+            about.setText(R.string.child_lock_unavailable);
+            about.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 24));
+            list.addView(about);
+            return;
+        }
+        Switch lockSwitch = new Switch(this);
+        lockSwitch.setText(R.string.child_lock);
+        lockSwitch.setTextSize(20);
+        lockSwitch.setMinHeight(Ui.dp(this, 68));
+        lockSwitch.setChecked(Lockdown.isOn(this));
+        lockSwitch.setOnCheckedChangeListener((button, on) -> {
+            if (!on) {
+                // Ending the lock can blink the screen; this page has to survive that.
+                stayUntil = SystemClock.elapsedRealtime() + 3_000;
+                Lockdown.stepOut(this);
+            }
+            Lockdown.set(this, on);
+        });
+        list.addView(lockSwitch);
+        list.addView(about);
+    }
+
+    private void confirmGiveUp() {
+        new AlertDialog.Builder(this)
+                .setMessage(R.string.give_up_control_confirm)
+                .setPositiveButton(R.string.give_up_control, (dialog, which) -> {
+                    Lockdown.giveUp(this);
+                    finish();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     private View line() {

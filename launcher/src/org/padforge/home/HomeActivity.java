@@ -110,6 +110,14 @@ public class HomeActivity extends Activity {
         }
         adapter.notifyDataSetChanged();
         empty.setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
+        Lockdown.hold(this);
+    }
+
+    /** The Home button. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        Lockdown.cameHome();
     }
 
     /** This is the home screen, so there is nowhere to go back to. */

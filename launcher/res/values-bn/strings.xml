@@ -8,6 +8,12 @@
     <string name="android_settings">Android সেটিংস</string>
     <string name="home_settings">হোম অ্যাপ বাছুন</string>
     <string name="change_pin">PIN বদলান</string>
+    <string name="set_pin">PIN বসান</string>
+    <string name="remove_pin">PIN তুলে দিন</string>
+    <string name="remove_pin_confirm">যে কেউ, বাচ্চাও, অভিভাবক পাতা খুলে লক বন্ধ করতে পারবে।</string>
+    <string name="no_pin">PIN ছাড়া</string>
+    <string name="no_pin_note">PIN নেই: বাচ্চাও এই পাতা খুলে বদলাতে পারবে।</string>
+    <string name="screen_password">স্ক্রিনের পাসওয়ার্ড</string>
     <string name="pin_new">অভিভাবকের PIN বানান (অন্তত ৪ অঙ্ক)</string>
     <string name="pin_again">PIN আবার লিখুন</string>
     <string name="pin_enter">অভিভাবকের PIN</string>

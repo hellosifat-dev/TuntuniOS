@@ -53,10 +53,12 @@ final class Lockdown {
         Set<String> packages = Apps.allowed(context);
         packages.add(context.getPackageName());
         policy.setLockTaskPackages(admin, packages.toArray(new String[0]));
-        // Home, the clock and battery, and the power menu. Notifications stay shut.
+        // Home, the clock and battery, and the power menu. Notifications stay shut. The screen
+        // lock stays as the owner set it: without KEYGUARD Android would not ask for it here.
         policy.setLockTaskFeatures(admin, DevicePolicyManager.LOCK_TASK_FEATURE_HOME
                 | DevicePolicyManager.LOCK_TASK_FEATURE_SYSTEM_INFO
-                | DevicePolicyManager.LOCK_TASK_FEATURE_GLOBAL_ACTIONS);
+                | DevicePolicyManager.LOCK_TASK_FEATURE_GLOBAL_ACTIONS
+                | DevicePolicyManager.LOCK_TASK_FEATURE_KEYGUARD);
 
         IntentFilter home = new IntentFilter(Intent.ACTION_MAIN);
         home.addCategory(Intent.CATEGORY_HOME);

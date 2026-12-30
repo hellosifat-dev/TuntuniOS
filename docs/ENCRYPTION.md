@@ -18,19 +18,19 @@ The plan is to turn it on in the PadForge image, at first boot, with `forceencry
 on the `userdata` line of `fstab`. Turning it on in the stock system now would be lost, because unlocking
 the bootloader erases `/data`.
 
-## A startup password is what makes it count
+## The password is the owner's choice
 
-This tablet's preloader accepts new firmware over USB without authentication. With encryption but no
-startup password, someone holding the tablet may be able to load a changed system that opens the data
-with the default key. With a password they also need the password. A short PIN can still be guessed by
-someone determined.
+As on any Android device: set a screen password and it is asked for, leave it unset and nothing is asked.
+Encryption stays on either way.
 
-The cost is that the password has to be typed every time the tablet starts.
+A password is what makes encryption count. This tablet's preloader accepts new firmware over USB without
+authentication, so without a password someone holding the tablet may be able to load a changed system
+that opens the data with the default key. With one they also need the password. A short PIN can still be
+guessed by someone determined.
 
 ## Still open
 
 - Full-disk or file-based, decided by what the tablet supports
-- Whether a startup password is required, or left to the parent
 - How much slower storage gets on this processor: to be measured
 
 PadForge Home shows the current state on the parent screen.

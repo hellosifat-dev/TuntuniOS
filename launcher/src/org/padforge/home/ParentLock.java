@@ -12,7 +12,7 @@ import java.security.SecureRandom;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/** The parent PIN. Only a salted, slow hash of it is stored. */
+/** The parent PIN, which the owner may also do without. Only a salted, slow hash is stored. */
 final class ParentLock {
     // Kept modest so a weak tablet does not freeze. No iteration count can protect a short
     // PIN by itself; the hash stays in the app's private storage.
@@ -30,6 +30,21 @@ final class ParentLock {
         return prefs.contains("hash");
     }
 
+    /** The owner chose to have no PIN, so do not ask them to make one again. */
+    boolean isRemoved() {
+        return prefs.getBoolean("no_pin", false);
+    }
+
+    void remove() {
+        prefs.edit()
+                .remove("salt")
+                .remove("hash")
+                .remove("until")
+                .putInt("wrong", 0)
+                .putBoolean("no_pin", true)
+                .apply();
+    }
+
     void set(String pin) {
         byte[] salt = new byte[16];
         new SecureRandom().nextBytes(salt);
@@ -37,6 +52,7 @@ final class ParentLock {
                 .putString("salt", Base64.encodeToString(salt, Base64.NO_WRAP))
                 .putString("hash", Base64.encodeToString(hash(pin, salt), Base64.NO_WRAP))
                 .putInt("wrong", 0)
+                .remove("no_pin")
                 .apply();
     }
 

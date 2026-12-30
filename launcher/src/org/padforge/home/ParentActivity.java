@@ -2,6 +2,7 @@ package org.padforge.home;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.admin.DevicePolicyManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -17,7 +18,7 @@ import android.widget.TextView;
 
 import java.util.Set;
 
-/** Behind the PIN: which apps are allowed, and the way out to Android. */
+/** Behind the PIN, if there is one: which apps are allowed, and the way out to Android. */
 public class ParentActivity extends Activity {
     private ParentLock lock;
     private PinPad pad;
@@ -29,7 +30,7 @@ public class ParentActivity extends Activity {
         lock = new ParentLock(this);
         pad = new PinPad(this, this::finish);
         setContentView(pad);
-        if (lock.isSet()) askPin(); else makePin(this::showScreen);
+        if (lock.isSet()) askPin(); else if (lock.isRemoved()) showScreen(); else makePin();
     }
 
     /** Lock again as soon as the parent leaves. */
@@ -51,16 +52,23 @@ public class ParentActivity extends Activity {
         });
     }
 
-    private void makePin(Runnable then) {
+    private void makePin() {
         pad.ask(R.string.pin_new, first -> pad.ask(R.string.pin_again, second -> {
             if (first.equals(second)) {
                 lock.set(first);
-                then.run();
+                showScreen();
             } else {
-                makePin(then);
+                makePin();
                 pad.say(getString(R.string.pin_mismatch));
             }
         }));
+        // The first time, the owner may say they want none.
+        if (!lock.isSet() && !lock.isRemoved()) {
+            pad.offerNoPin(() -> {
+                lock.remove();
+                showScreen();
+            });
+        }
     }
 
     private void showScreen() {
@@ -70,6 +78,11 @@ public class ParentActivity extends Activity {
         list.setPadding(side, side, side, side);
 
         list.addView(Ui.text(this, getString(R.string.parents), 30, R.color.ink));
+        if (!lock.isSet()) {
+            TextView open = Ui.text(this, getString(R.string.no_pin_note), 16, R.color.quiet);
+            open.setPadding(0, Ui.dp(this, 8), 0, 0);
+            list.addView(open);
+        }
         addChildLock(list);
         TextView heading = Ui.text(this, getString(R.string.allowed_apps), 18, R.color.quiet);
         heading.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
@@ -101,11 +114,20 @@ public class ParentActivity extends Activity {
             startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
         }));
         list.addView(line());
-        list.addView(action(R.string.change_pin, () -> {
-            setContentView(pad);
-            makePin(this::showScreen);
+        list.addView(action(R.string.screen_password, () -> {
+            Lockdown.stepOut(this);
+            startActivity(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD));
         }));
         list.addView(line());
+        list.addView(action(lock.isSet() ? R.string.change_pin : R.string.set_pin, () -> {
+            setContentView(pad);
+            makePin();
+        }));
+        list.addView(line());
+        if (lock.isSet()) {
+            list.addView(action(R.string.remove_pin, this::confirmRemovePin));
+            list.addView(line());
+        }
         if (Lockdown.available(this)) {
             list.addView(action(R.string.give_up_control, this::confirmGiveUp));
             list.addView(line());
@@ -159,6 +181,17 @@ public class ParentActivity extends Activity {
         });
         list.addView(lockSwitch);
         list.addView(about);
+    }
+
+    private void confirmRemovePin() {
+        new AlertDialog.Builder(this)
+                .setMessage(R.string.remove_pin_confirm)
+                .setPositiveButton(R.string.remove_pin, (dialog, which) -> {
+                    lock.remove();
+                    showScreen();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     private void confirmGiveUp() {

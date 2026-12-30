@@ -9,6 +9,12 @@
     <string name="android_settings">Android settings</string>
     <string name="home_settings">Choose home app</string>
     <string name="change_pin">Change PIN</string>
+    <string name="set_pin">Set a PIN</string>
+    <string name="remove_pin">Remove PIN</string>
+    <string name="remove_pin_confirm">Anyone, a child too, will be able to open Parents and switch the lock off.</string>
+    <string name="no_pin">Without a PIN</string>
+    <string name="no_pin_note">No PIN: a child can open this page and change it.</string>
+    <string name="screen_password">Screen password</string>
     <string name="pin_new">Make a parent PIN (4 digits or more)</string>
     <string name="pin_again">Type the PIN again</string>
     <string name="pin_enter">Parent PIN</string>

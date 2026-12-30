@@ -7,8 +7,8 @@ and what happened.
 
 ## Read this first
 
-- **Do not forget the parent PIN.** With the child lock on and the PIN lost, the way out is a factory
-  reset from the recovery menu, which erases the device.
+- **Do not forget a PIN or password you set.** With the child lock on and the parent PIN lost, or with the
+  screen password lost, the way out is a factory reset from the recovery menu, which erases the device.
 - **Keep `launcher/debug.keystore`.** Android only accepts an update signed with the same key. Without it
   you have to give up device control, uninstall and start again.
 
@@ -23,8 +23,8 @@ adb install -r launcher\build\padforge-home.apk
 
 ## 2. Choose the apps
 
-Open PadForge Home, tap **Parents**, make a PIN and switch on the apps a child may open. Press the Home
-button and choose PadForge Home as the home app.
+Open PadForge Home, tap **Parents**, make a PIN (or choose **Without a PIN**) and switch on the apps a child
+may open. Press the Home button and choose PadForge Home as the home app.
 
 ## 3. Turn on the child lock
 
@@ -45,6 +45,15 @@ With the lock on:
 - the notification panel stays shut
 - apps cannot be installed or removed, and safe mode and new users are blocked
 - it is still locked after a restart
+
+## Passwords
+
+Both are optional.
+
+| | Asked when | Set or remove it | Without it |
+|---|---|---|---|
+| Screen password (Android's own) | the screen is woken, and after a restart | **Parents** > **Screen password** | anyone can pick the device up and use it; the child lock still applies |
+| Parent PIN | **Parents** is opened | **Parents** > **Set a PIN**, **Change PIN** or **Remove PIN** | a child can open **Parents** and switch the lock off |
 
 ## Update
 

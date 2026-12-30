@@ -17,6 +17,7 @@ A small home screen app (`launcher/`), in English and Bangla:
 
 - a clock face a child can learn to read, and large icons for only the apps a parent has allowed
 - a parent screen behind a number pad PIN, stored as a salted PBKDF2 hash
+- passwords only if you want them: the parent PIN and the screen password are both [optional](docs/INSTALL.md#passwords)
 - the device's real memory and storage, read from the kernel, and whether storage is [encrypted](docs/ENCRYPTION.md)
 - a child lock: only the allowed apps, no notification panel, no installing, also after a restart
 - one plain [theme](docs/THEME.md), in portrait and landscape

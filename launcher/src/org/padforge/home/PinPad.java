@@ -20,6 +20,7 @@ final class PinPad extends LinearLayout {
     private final TextView dots;
     private final TextView message;
     private final TextView done;
+    private final TextView noPin;
     private Consumer<String> next;
 
     PinPad(Context context, Runnable cancel) {
@@ -53,15 +54,33 @@ final class PinPad extends LinearLayout {
         erase.setContentDescription(context.getString(R.string.erase));
         addView(row(erase, digit(0), done));
 
-        TextView back = Ui.text(context, context.getString(R.string.cancel), 18, R.color.quiet);
-        back.setPadding(Ui.dp(context, 24), Ui.dp(context, 20), Ui.dp(context, 24), Ui.dp(context, 20));
-        back.setBackgroundResource(R.drawable.tile);
-        back.setOnClickListener(v -> cancel.run());
-        addView(back, new LayoutParams(
+        // Side by side, so they cost no extra height in landscape.
+        LinearLayout links = new LinearLayout(context);
+        links.addView(link(R.string.cancel, v -> cancel.run()));
+        noPin = link(R.string.no_pin, null);
+        noPin.setVisibility(GONE);
+        links.addView(noPin);
+        addView(links, new LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
+    /** Offers to carry on without a PIN, until the next question. */
+    void offerNoPin(Runnable run) {
+        noPin.setOnClickListener(v -> run.run());
+        noPin.setVisibility(VISIBLE);
+    }
+
+    private TextView link(int label, OnClickListener action) {
+        Context context = getContext();
+        TextView link = Ui.text(context, context.getString(label), 18, R.color.quiet);
+        link.setPadding(Ui.dp(context, 24), Ui.dp(context, 20), Ui.dp(context, 24), Ui.dp(context, 20));
+        link.setBackgroundResource(R.drawable.tile);
+        link.setOnClickListener(action);
+        return link;
+    }
+
     void ask(int titleId, Consumer<String> then) {
+        noPin.setVisibility(GONE);
         title.setText(titleId);
         message.setText("");
         digits.setLength(0);

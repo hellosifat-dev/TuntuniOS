@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="codes.sifat.cognova.theme.messages"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <overlay android:targetPackage="com.android.messaging" android:isStatic="true" android:priority="24" />
+    <application android:hasCode="false" android:label="CogNova look: messages" />
+</manifest>

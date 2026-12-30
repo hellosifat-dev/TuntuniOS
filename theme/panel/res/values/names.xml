@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_settings_tiles_default">wifi,bt,custom(codes.sifat.cognova/.LookTile),dnd,flashlight,rotation,battery,airplane,cast</string>
+</resources>

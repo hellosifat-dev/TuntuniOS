@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark. Every name in values/ must be here too, or its light colour counts at night. -->
+<resources>
+    <color name="material_deep_teal_200">#ffe4623f</color>
+    <color name="material_deep_teal_500">#ffe4623f</color>
+    <color name="notification_guts_bg_color">#ff282724</color>
+    <color name="notification_gear_color">#ffa5a198</color>
+    <color name="notification_divider_color">#ff35332f</color>
+    <color name="notification_shade_background_color">#ff141414</color>
+    <color name="notification_material_background_dimmed_color">#e61f1e1c</color>
+    <color name="notification_ripple_untinted_color">#28ffffff</color>
+    <color name="notification_material_background_media_default_color">#ff282724</color>
+    <color name="notification_action_color_filter">#ffa5a198</color>
+    <color name="preference_fallback_accent_color">#ffe4623f</color>
+</resources>

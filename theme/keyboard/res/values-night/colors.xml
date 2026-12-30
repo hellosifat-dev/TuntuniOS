@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark. Every name in values/ must be here too, or its light colour counts at night. -->
+<resources>
+    <color name="auto_correct_color_lxx_light">#fff6f4ee</color>
+    <color name="emoji_tab_page_indicator_background_lxx_light">#ff1f1e1c</color>
+    <color name="gesture_floating_preview_color_lxx_light">#ff282724</color>
+    <color name="gesture_trail_color_lxx_light">#ffe4623f</color>
+    <color name="highlight_color_lxx_light">#ffe4623f</color>
+    <color name="key_background_lxx_light">#ff1f1e1c</color>
+    <color name="key_background_pressed_lxx_light">#33ffffff</color>
+    <color name="key_functional_text_color_lxx_light">#ccf6f4ee</color>
+    <color name="key_hint_letter_color_lxx_light">#99f6f4ee</color>
+    <color name="key_text_color_lxx_light">#fff6f4ee</color>
+    <color name="key_text_inactive_color_lxx_light">#80f6f4ee</color>
+    <color name="language_on_spacebar_text_color_lxx_light">#b3f6f4ee</color>
+    <color name="sliding_key_input_preview_color_lxx_light">#ffe4623f</color>
+    <color name="suggested_word_background_selected_lxx_light">#19ffffff</color>
+    <color name="suggested_word_color_lxx_light">#b3f6f4ee</color>
+    <color name="typed_word_color_lxx_light">#fff6f4ee</color>
+    <color name="auto_correct_color_lxx_dark">#fff6f4ee</color>
+    <color name="emoji_tab_page_indicator_background_lxx_dark">#ff1f1e1c</color>
+    <color name="gesture_floating_preview_color_lxx_dark">#ff282724</color>
+    <color name="gesture_trail_color_lxx_dark">#ffe4623f</color>
+    <color name="highlight_color_lxx_dark">#ffe4623f</color>
+    <color name="key_background_lxx_dark">#ff1f1e1c</color>
+    <color name="key_background_pressed_lxx_dark">#33ffffff</color>
+    <color name="key_functional_text_color_lxx_dark">#ccf6f4ee</color>
+    <color name="key_hint_letter_color_lxx_dark">#99f6f4ee</color>
+    <color name="key_text_color_lxx_dark">#fff6f4ee</color>
+    <color name="key_text_inactive_color_lxx_dark">#80f6f4ee</color>
+    <color name="language_on_spacebar_text_color_lxx_dark">#b3f6f4ee</color>
+    <color name="sliding_key_input_preview_color_lxx_dark">#ffe4623f</color>
+    <color name="suggested_word_background_selected_lxx_dark">#19ffffff</color>
+    <color name="suggested_word_color_lxx_dark">#b3f6f4ee</color>
+    <color name="typed_word_color_lxx_dark">#fff6f4ee</color>
+</resources>

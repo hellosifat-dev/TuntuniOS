@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="codes.sifat.cognova.theme.hardware"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <overlay android:targetPackage="me.phh.treble.app" android:isStatic="true" android:priority="17" />
+    <application android:hasCode="false" android:label="CogNova names: hardware" />
+</manifest>

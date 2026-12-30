@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CogNova Home</string>
+    <string name="os_name">CogNova OS</string>
+    <string name="version">Version 1.0</string>
+    <string name="all_apps">All apps</string>
+    <string name="search_apps">Search apps</string>
+    <string name="no_match">No app is called that</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="put_on_home">Put on the home screen</string>
+    <string name="take_off_home">Take off the home screen</string>
+    <string name="home_full">The home screen holds 5 apps. Take one off first.</string>
+    <string name="app_info">App details</string>
+    <string name="remove">Remove from the tablet</string>
+    <string name="cannot_open">This app cannot be opened</string>
+    <string name="this_tablet">This tablet</string>
+    <string name="by">By Sifat</string>
+    <string name="line_one">A calm home</string>
+    <string name="line_two">for everything</string>
+    <string name="line_three">you <b>create</b>.</string>
+    <string name="battery">Battery</string>
+    <string name="battery_charging">%1$d%%, charging</string>
+    <string name="battery_plain">%1$d%%</string>
+    <string name="storage">Storage</string>
+    <string name="memory">Memory</string>
+    <string name="encryption">Encryption</string>
+    <string name="encrypted">On</string>
+    <string name="encrypted_no_password">On, without a start password</string>
+    <string name="not_encrypted">Off</string>
+    <string name="processor">Processor</string>
+    <string name="processor_value">%1$s, %2$d cores</string>
+    <string name="screen">Screen</string>
+    <string name="manage_storage">Storage</string>
+    <string name="android_details">Android</string>
+    <string name="browser">Browser</string>
+    <string name="files">Files</string>
+    <string name="photos">Photos</string>
+    <string name="in_total">%1$s in total</string>
+    <string name="storage_parts">System %1$.1f, yours %2$.1f, free %3$.1f GB</string>
+    <string name="memory_parts">Hardware %1$.1f, in use %2$.1f, free %3$.1f GB</string>
+    <string name="based_on">Based on</string>
+    <string name="android_version">Android %1$s</string>
+    <string name="look_dark">Dark look</string>
+    <string name="look_light">Light look</string>
+</resources>

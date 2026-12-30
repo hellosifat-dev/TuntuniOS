@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark of CogNova, the same shape as in scripts/make_logo.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="@color/paper" android:fillType="evenOdd"
+        android:pathData="M87.81,53.81L95.19,58.62L92.55,67.47L83.75,67.46L78.35,75.31L81.49,83.53L74.16,89.15L67.04,83.97L58.06,87.14L55.77,95.64L46.53,95.87L43.82,87.49L34.69,84.78L27.84,90.31L20.24,85.07L22.96,76.70L17.17,69.14L8.38,69.59L5.30,60.88L12.43,55.71L12.19,46.19L4.81,41.38L7.45,32.53L16.25,32.54L21.65,24.69L18.51,16.47L25.84,10.85L32.96,16.03L41.94,12.86L44.23,4.36L53.47,4.13L56.18,12.51L65.31,15.22L72.16,9.69L79.76,14.93L77.04,23.30L82.83,30.86L91.62,30.41L94.70,39.12L87.57,44.29ZM24,50a26,26 0 1 0 52,0a26,26 0 1 0 -52,0Z" />
+    <path android:pathData="M50.00,67.00L50.00,33.00M35.28,58.50L64.72,41.50M35.28,41.50L64.72,58.50" android:strokeColor="@color/rust" android:strokeWidth="6.8" android:strokeLineCap="round" />
+</vector>

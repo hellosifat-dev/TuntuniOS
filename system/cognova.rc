@@ -1,0 +1,9 @@
+service cognova-facts /system/bin/cognova-facts
+    user root
+    group root
+    seclabel u:r:phhsu_daemon:s0
+    oneshot
+    disabled
+
+on post-fs-data
+    start cognova-facts

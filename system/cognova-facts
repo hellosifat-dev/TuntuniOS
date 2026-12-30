@@ -1,0 +1,17 @@
+#!/system/bin/sh
+# Apps may not ask the kernel how large the chips are, so this tells them once, at start.
+# Sizes are in MiB: the shell of a 32-bit system cannot count higher in bytes.
+flash=0
+for disk in mmcblk0 sda; do
+    [ -r /sys/block/$disk/size ] && flash=$(($(cat /sys/block/$disk/size) / 2048)) && break
+done
+low=; high=0
+while read range colon what; do
+    [ "$what" = "System RAM" ] || continue
+    from=${range%-*}; to=${range#*-}
+    [ -z "$low" ] && low=$((0x${from%?????}))
+    high=$((0x${to%?????} + 1))
+done < /proc/iomem
+setprop ro.cognova.flash_mib $flash
+# the start of the kernel keeps a little for itself: round up to the size the chip comes in
+[ -n "$low" ] && setprop ro.cognova.ram_mib $(((high - low + 127) / 128 * 128))

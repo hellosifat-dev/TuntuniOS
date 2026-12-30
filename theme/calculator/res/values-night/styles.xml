@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme" parent="@*android:style/Theme.Material">
+        <item name="android:windowSoftInputMode">stateAlwaysHidden</item>
+        <item name="android:colorPrimary">#ff1f1e1c</item>
+        <item name="android:colorAccent">#ffe4623f</item>
+        <item name="android:statusBarColor">#ff141414</item>
+        <item name="android:navigationBarColor">#ff141414</item>
+    </style>
+</resources>

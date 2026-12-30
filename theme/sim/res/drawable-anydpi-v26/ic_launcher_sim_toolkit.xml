@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/make_icons.py -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background>
+        <shape android:shape="rectangle">
+            <solid android:color="#ff282724" />
+        </shape>
+    </background>
+    <foreground>
+        <inset android:inset="32%">
+            <vector
+                android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+                <path android:pathData="M7.5,3.5h6l5,5v10.5a1.5,1.5 0 0 1 -1.5,1.5h-9.5a1.5,1.5 0 0 1 -1.5,-1.5v-14a1.5,1.5 0 0 1 1.5,-1.5z" android:strokeColor="#fff6f4ee" android:strokeWidth="1.6"
+                    android:strokeLineCap="round" android:strokeLineJoin="round" />
+                <path android:pathData="M10,12h4a1,1 0 0 1 1,1v3a1,1 0 0 1 -1,1h-4a1,1 0 0 1 -1,-1v-3a1,1 0 0 1 1,-1z" android:strokeColor="#ffe4623f" android:strokeWidth="1.6"
+                    android:strokeLineCap="round" android:strokeLineJoin="round" />
+            </vector>
+        </inset>
+    </foreground>
+</adaptive-icon>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#ffffffff" />
+        </shape>
+    </item>
+    <item android:width="32dp" android:height="2dp" android:bottom="4dp" android:gravity="bottom|center_horizontal">
+        <shape android:shape="rectangle">
+            <solid android:color="#ffd9d6cf" />
+        </shape>
+    </item>
+</layer-list>

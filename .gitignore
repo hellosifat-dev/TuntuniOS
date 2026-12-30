@@ -9,7 +9,7 @@ docs/device-raw/
 *.log
 
 # Build output and keys
-launcher/build/
+build/
 *.apk
 *.idsig
 *.keystore

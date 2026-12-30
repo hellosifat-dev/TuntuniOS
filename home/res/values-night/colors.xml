@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark: the colours of the start logo and animation. -->
+<resources>
+    <color name="ink">#FF141414</color>
+    <color name="surface">#FF1F1E1C</color>
+    <color name="tile">#FF282724</color>
+    <color name="pressed">#FF3A3833</color>
+    <color name="rule">#FF35332F</color>
+    <color name="paper">#FFF6F4EE</color>
+    <color name="quiet">#FFA5A198</color>
+    <color name="rust">#FFD9512F</color>
+    <color name="floating">#FF3A3833</color>
+</resources>

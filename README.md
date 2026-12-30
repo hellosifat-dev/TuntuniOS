@@ -8,6 +8,17 @@ The name is the tailorbird (টুনটুনি, *tuntuni*), the small, clever
 
 বাংলায়: পড়ে থাকা বা সস্তা ডিভাইসকে বাচ্চাদের জন্য পরিষ্কার, সাধারণ আর নিরাপদ একটা ডিভাইস বানানোর ওপেন সোর্স প্রজেক্ট। আগে Android, পরে কম্পিউটার। কাজ সবে শুরু।
 
+## CogNova OS
+
+The grown-up edition: the same clean Android underneath, with its own start logo and animation, home screen, colours and name.
+
+- `home/`: the home screen (clock, five apps, a list of all apps with search) and a page with the tablet's real figures
+- `theme/`: a light and a dark look for Settings, the notification panel, dialogs, keyboard and built-in apps, with one set of icons
+- `system/`: what is added to the system partition, and the script that puts it there
+- `scripts/make_logo.py`, `scripts/make_animation.py`: the start logo and animation
+
+[How to put it on a device](docs/COGNOVA.md)
+
 ## Tuntuni Home
 
 A small home screen app (`launcher/`), in English and Bangla:
@@ -43,7 +54,7 @@ Needs Android 9 (API 28) or newer.
 
 ## The first device
 
-[XPad Air 6](docs/devices/xpad-air-6.md): it reports Android 15, 8 GB of memory and 512 GB of storage. It has Android 9, about 2 GB and 32 GB.
+[XPad Air 6](docs/devices/xpad-air-6.md): it reports Android 15, 8 GB of memory and 512 GB of storage. It has Android 9, 1.5 GB and 32 GB.
 
 ## Firmware
 

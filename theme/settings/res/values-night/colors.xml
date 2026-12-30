@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark. Every name in values/ must be here too, or its light colour counts at night. -->
+<resources>
+    <color name="homepage_about_background">#ff3a3833</color>
+    <color name="homepage_accessibility_background">#ff3a3833</color>
+    <color name="homepage_accounts_background">#ff3a3833</color>
+    <color name="homepage_app_and_notification_background">#ff3a3833</color>
+    <color name="homepage_battery_background">#ff3a3833</color>
+    <color name="homepage_connected_device_background">#ff3a3833</color>
+    <color name="homepage_display_background">#ff3a3833</color>
+    <color name="homepage_generic_icon_background">#ff3a3833</color>
+    <color name="homepage_network_background">#ff3a3833</color>
+    <color name="homepage_security_background">#ff3a3833</color>
+    <color name="homepage_sound_background">#ff3a3833</color>
+    <color name="homepage_storage_background">#ff3a3833</color>
+    <color name="homepage_support_background">#ff3a3833</color>
+    <color name="homepage_system_background">#ff3a3833</color>
+    <color name="material_grey_900">#ff141414</color>
+    <color name="material_grey_850">#ff141414</color>
+    <color name="material_grey_800">#ff282724</color>
+    <color name="material_grey_50">#ff141414</color>
+    <color name="material_grey_100">#ff1f1e1c</color>
+    <color name="material_grey_200">#ff1f1e1c</color>
+    <color name="material_grey_300">#ff35332f</color>
+    <color name="material_deep_teal_200">#ffe4623f</color>
+    <color name="material_deep_teal_500">#ffe4623f</color>
+    <color name="background_floating_material_light">#ff282724</color>
+    <color name="cardview_light_background">#ff1f1e1c</color>
+    <color name="cardview_dark_background">#ff1f1e1c</color>
+    <color name="condition_card_background">#ff1f1e1c</color>
+    <color name="bluetooth_dialog_text_color">#ffa5a198</color>
+    <color name="divider_color">#ff35332f</color>
+    <color name="fingerprint_message_color">#fff6f4ee</color>
+    <color name="gestures_setting_background_color">#ff1f1e1c</color>
+    <color name="material_empty_color_light">#ff35332f</color>
+    <color name="running_processes_free_ram">#ff35332f</color>
+    <color name="notification_icon_bg_color">#ff282724</color>
+    <color name="suw_color_background_light">#ff141414</color>
+    <color name="suw_glif_background_color_light">#ff141414</color>
+    <color name="message_icon_background_incoming">#ffe4623f</color>
+    <color name="message_icon_background_outgoing">#ff282724</color>
+    <color name="primary_text_default_material_light">#fff6f4ee</color>
+    <color name="secondary_text_default_material_light">#ffa5a198</color>
+</resources>

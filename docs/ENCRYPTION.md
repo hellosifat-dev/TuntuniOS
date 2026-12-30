@@ -10,13 +10,33 @@ A requirement: what is stored on the device is encrypted.
 
 ## The first tablet
 
-The stock system is **not encrypted** (`ro.crypto.state` is `unencrypted`). Android 9 has full-disk
-encryption, and file-based encryption where the kernel and vendor partition support it. Which one this
-tablet's `fstab` allows is not known yet; it will be read from the firmware backup.
+The stock system was not encrypted. On the clean Android 9 system it is **on since 2026-12-30**: full-disk
+encryption (`aes-cbc-essiv:sha256`), which is what this kernel supports. The tablet starts by itself, and
+`ro.crypto.state` is `encrypted`.
 
-The plan is to turn it on in the Tuntuni image, at first boot, with `forceencrypt=` or `fileencryption=`
-on the `userdata` line of `fstab`. Turning it on in the stock system now would be lost, because unlocking
-the bootloader erases `/data`.
+| 400 MB, once each | Before | After |
+|---|---|---|
+| Write | 35 MB/s | 110 MB/s |
+| Read | 142 MB/s | 118 MB/s |
+
+Two single runs, so only good enough to say that it is not noticeably slower.
+
+### How it was turned on
+
+`fstab` has `encryptable=` with a separate `metadata` partition for the key, so `fstab` was not changed.
+
+1. Check that the system can open the data at start: `/system/etc/init/vdc.rc` must have `on defaultcrypto`.
+2. Copy anything you need from the device. A failure here can cost all of `/data`.
+3. As root, on the cable: `stop`, then `umount /data` until it is no longer in `/proc/mounts`.
+4. `vdc --wait cryptfs enablecrypto`. It returns at once and works on in the background; progress is in
+   `vold.encrypt_progress` (its number passed 100 here). The tablet restarts when it is done, after about 2 minutes
+   with an almost empty partition.
+
+The first try skipped step 3. The kernel then answered `crypt: Device lookup failed`, because `/data` was still
+mounted. Nothing had been written to `/data`; the half-made key in `metadata`, a partition that was empty before,
+had to be set back to zeros.
+
+A factory reset or a rewritten `userdata` may need these steps again; that has not been tried.
 
 ## The password is the owner's choice
 
@@ -28,9 +48,12 @@ authentication, so without a password someone holding the tablet may be able to 
 that opens the data with the default key. With one they also need the password. A short PIN can still be
 guessed by someone determined.
 
+On this tablet the key is also held in software, not in a chip (`SoftwareKeymasterDevice`), and the base system
+accepts any computer over the cable while USB debugging is on. So: set a screen password, and turn USB
+debugging off when you are done working on it.
+
 ## Still open
 
-- Full-disk or file-based, decided by what the tablet supports
-- How much slower storage gets on this processor: to be measured
+- Starting with a password asked at start-up: setting and removing a PIN works, a restart with one was not tried
 
-Tuntuni Home shows the current state on the parent screen.
+CogNova shows the current state on "This tablet", Tuntuni Home on the parent screen.

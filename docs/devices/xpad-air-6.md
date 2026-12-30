@@ -7,8 +7,13 @@ Read from one unit with adb and the MediaTek preloader on 2026-12-30.
 | | Settings shows | Actually |
 |---|---|---|
 | Android | 15.0 | 9 (API 28) |
-| Memory | 8 GB | about 1.7 GB (MemTotal 1,785,856 kB) |
-| Storage | 512 GB | 32 GB eMMC; `/data` 23 GB |
+| Memory | 8 GB | 1.5 GB, of which Android can use 1.3 GB |
+| Storage | 512 GB | 31.3 GB eMMC; `/data` 25.1 GB |
+
+The kernel is part of it: `MemTotal` in `/proc/meminfo` says 1,785,856 kB, more than the chip holds. The
+true figures are in the start log (`Memory: 1353480K/1557056K available`), in `/proc/iomem` (RAM from
+`0x40000000` to `0xa0000000`) and in the sum of `LowTotal` and `HighTotal`. CogNova shows those, also on a
+clean system, because the kernel stays the vendor's.
 
 ## Hardware
 
@@ -22,7 +27,7 @@ Read from one unit with adb and the MediaTek preloader on 2026-12-30.
 
 - Build `XPad Air 6_APK_20250306-193916`, signed with `test-keys`
 - Security patch 2020-11-05 (vendor 2019-01-05)
-- `/data` is not encrypted
+- `/data` is not encrypted in the stock system
 - dm-verity is enforcing (verified boot state `green`), so a changed `system` needs it turned off
 - Treble on, vendor API 28, separate `system` and `vendor`, no A/B, no `vbmeta`
 - Bootloader locked, OEM unlocking supported
@@ -44,4 +49,8 @@ The list for `scripts/remove_apps.py`: [xpad-air-6.apps.txt](xpad-air-6.apps.txt
 - [ ] Home app
 - [ ] Child lock
 - [x] Firmware backup, 2026-12-30 ([how](../BACKUP.md)); restoring not tried
-- [ ] System image
+- [x] Clean Android 9 system with [CogNova](../COGNOVA.md) on top, 2026-12-30
+- [x] [Encrypted storage](../ENCRYPTION.md), 2026-12-30
+- [x] 720p video at 30 frames, H.264 and VP9, in the hardware decoder: no frame lost in 250
+- [x] Wi-Fi finds networks; [ ] joining one
+- [ ] Sound heard, camera pictures, sleep

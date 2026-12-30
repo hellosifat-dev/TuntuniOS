@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The keyboard starts with its light theme. These give that theme a dark ground; the signs in drawable-* are
+     the dark ones of the AOSP keyboard (Apache 2.0) under the light names. -->
+<resources>
+    <item type="drawable" name="keyboard_background_lxx_light">#ff141414</item>
+    <item type="drawable" name="keyboard_suggest_strip_lxx_light">#ff141414</item>
+</resources>

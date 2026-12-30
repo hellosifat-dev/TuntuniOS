@@ -5,7 +5,7 @@
 - **For children.** A parent decides what is there; nothing else gets in the way.
 - **Clean and minimal.** One calm theme, large targets, little text.
 - **Private.** Device storage encrypted, no tracking, no bundled ad apps.
-- **Honest about hardware.** Fast on 2 GB of memory, and it shows real numbers.
+- **Honest about hardware.** Fast on 1.5 GB of memory, and it shows real numbers.
 - **Reusable.** Anyone can use it on their own device or computer. Android comes first; see the [design](DESIGN.md).
 
 ## Approach for the first device
@@ -29,12 +29,14 @@ syscall). An Android 10 `arm32_binder64` A-only GSI may be worth a try later.
 - [ ] A build script for Linux and macOS
 - [ ] Clean system image: remove the data-collecting updater, ad and factory apps and the faked specs
 - [x] Parent screen shows whether storage is encrypted
-- [ ] [Storage encryption](ENCRYPTION.md) in that image, and check what it costs in speed
+- [x] [Storage encryption](ENCRYPTION.md) on the clean system, and what it costs in speed
 - [x] A clean Android 9 system (phhusson treble v123, no Google apps) starts on the tablet
 - [ ] Try Wi-Fi, sound, both cameras, rotation and sleep on that system
-- [ ] Its own identity on top of that system, in the manner of
+- [ ] A current browser, and learning apps for children
+- [x] Its own identity on top of that system, in the manner of
   [Pocket Linux](https://github.com/hellosifat-dev/pocketlinux-m13): boot logo, start animation, name and
   version, wallpaper, and a page with the real state of the device. Grown-up in look, simple to use by touch.
-  The boot logo is written (`scripts/make_logo.py`)
+  See [CogNova](COGNOVA.md)
+- [x] A light and a dark look
 - [x] Guides for installing, contributing and adding a device
 - [ ] Computers: try the app on an Android PC system, then decide about a Linux edition

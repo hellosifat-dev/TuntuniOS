@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light. The names come from the dark set in values-night: ink is the ground, paper the text on it. -->
+<resources>
+    <color name="ink">#FFF4F3F0</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="tile">#FFE8E6E0</color>
+    <color name="pressed">#FFD9D6CF</color>
+    <color name="rule">#FFD9D6CF</color>
+    <color name="paper">#FF1C1B19</color>
+    <color name="quiet">#FF66625A</color>
+    <color name="rust">#FFC4452A</color>
+    <color name="floating">#FFFFFFFF</color>
+</resources>

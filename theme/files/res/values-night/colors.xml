@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark. Every name in values/ must be here too, or its light colour counts at night. -->
+<resources>
+    <color name="tool_bar_color">#ff1f1e1c</color>
+    <color name="accent">#ffe4623f</color>
+    <color name="primary">#ff1f1e1c</color>
+    <color name="primary_dark">#ff141414</color>
+    <color name="window_background">#ff141414</color>
+    <color name="directory_background">#ff141414</color>
+    <color name="drawer_background">#ff1f1e1c</color>
+    <color name="drawer_border">#ff35332f</color>
+    <color name="item_doc_background">#ff1f1e1c</color>
+    <color name="item_doc_background_disabled">#ff141414</color>
+    <color name="item_doc_background_selected">#4de4623f</color>
+    <color name="item_doc_details">#ffa5a198</color>
+    <color name="item_doc_title">#fff6f4ee</color>
+    <color name="item_doc_title_disabled">#ffa5a198</color>
+    <color name="item_doc_droppable_background">#ff282724</color>
+    <color name="item_doc_not_droppable_background">#ff141414</color>
+    <color name="item_hover_color">#ff3a3833</color>
+    <color name="doc_icon_color">#ffa5a198</color>
+    <color name="app_icon_background">#ff282724</color>
+    <color name="downloads_icon_background">#ff282724</color>
+    <color name="root_title_color">#fff6f4ee</color>
+    <color name="root_details_color">#ffa5a198</color>
+    <color name="root_icon_color">#ffa5a198</color>
+    <color name="root_focus_color">#ff3a3833</color>
+    <color name="root_activated_color">#ffe4623f</color>
+    <color name="item_grid_tint">#ffe4623f</color>
+    <color name="sort_widget_text_color">#ffa5a198</color>
+    <color name="dialog_title">#fff6f4ee</color>
+    <color name="cardview_light_background">#ff1f1e1c</color>
+    <color name="cardview_dark_background">#ff1f1e1c</color>
+    <color name="inspector_section_divider">#ff35332f</color>
+    <color name="shortcut_background">#ff282724</color>
+    <color name="shortcut_foreground">#ffe4623f</color>
+    <color name="scroll_thumb">#ff35332f</color>
+    <color name="scroll_track">#ff141414</color>
+    <color name="material_grey_50">#ff141414</color>
+    <color name="material_grey_100">#ff1f1e1c</color>
+    <color name="material_grey_800">#ff282724</color>
+    <color name="material_grey_850">#ff141414</color>
+    <color name="material_grey_900">#ff141414</color>
+    <color name="foreground_material_light">#fff6f4ee</color>
+    <color name="primary_text_default_material_light">#fff6f4ee</color>
+    <color name="secondary_text_default_material_light">#ffa5a198</color>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="android_system_label">CogNova</string>
+    <string name="wifi_tether_configure_ssid_default">CogNova</string>
+    <!-- 2 is dark: how it looks until the owner chooses -->
+    <integer name="config_defaultNightMode">2</integer>
+</resources>

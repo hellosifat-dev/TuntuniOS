@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="english_ime_name">CogNova Keyboard</string>
+    <string name="english_ime_settings">Keyboard settings</string>
+    <string name="spell_checker_service_name">CogNova Spell Checker</string>
+</resources>

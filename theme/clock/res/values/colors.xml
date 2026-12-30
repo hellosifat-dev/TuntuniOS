@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This app draws white signs itself, so it is dark in both looks. -->
+<resources>
+    <color name="default_background">#ff141414</color>
+    <color name="cardview_dark_background">#ff1f1e1c</color>
+    <color name="material_grey_800">#ff282724</color>
+    <color name="material_grey_850">#ff141414</color>
+    <color name="material_grey_900">#ff141414</color>
+    <color name="hairline">#ff35332f</color>
+</resources>

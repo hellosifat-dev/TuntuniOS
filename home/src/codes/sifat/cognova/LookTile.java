@@ -13,8 +13,8 @@ public final class LookTile extends TileService {
     @Override
     public void onClick() {
         boolean dark = !Look.dark(this);
-        show(dark);
-        Look.choose(this, dark);
+        if (Look.choose(this, dark)) show(dark);
+        else startActivityAndCollapse(Look.display());
     }
 
     private void show(boolean dark) {

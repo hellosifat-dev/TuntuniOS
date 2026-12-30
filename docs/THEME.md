@@ -29,7 +29,8 @@ The system sans (Roboto, Noto Sans Bengali). Child-facing text is 18 sp or large
 ## CogNova
 
 The grown-up edition has a dark and a light look. Dark is the default. The "Dark look" tile in the notification
-panel and the button on "This tablet" change it for the whole system. The values are in `home/res/values-night`
+panel and the button on "This tablet" change it for the whole system. On Android 10 and newer that needs the home app to be part of the system;
+otherwise both open the display settings. The values are in `home/res/values-night`
 (dark) and `home/res/values` (light); `theme/` follows the same split.
 
 | Name | Dark | Light | Use |

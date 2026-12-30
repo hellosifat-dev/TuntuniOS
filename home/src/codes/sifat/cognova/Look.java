@@ -2,12 +2,14 @@ package codes.sifat.cognova;
 
 import android.app.UiModeManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.TextView;
 
@@ -50,10 +52,20 @@ final class Look {
                 == Configuration.UI_MODE_NIGHT_YES;
     }
 
-    /** For the whole tablet; the system keeps it and redraws every open app. */
-    static void choose(Context context, boolean dark) {
-        context.getSystemService(UiModeManager.class)
-                .setNightMode(dark ? UiModeManager.MODE_NIGHT_YES : UiModeManager.MODE_NIGHT_NO);
+    /**
+     * For the whole tablet; the system keeps it and redraws every open app. Newer systems ignore this, without a
+     * word, unless the app came with the system. Then the answer is false and the owner needs {@link #display()}.
+     */
+    static boolean choose(Context context, boolean dark) {
+        int wanted = dark ? UiModeManager.MODE_NIGHT_YES : UiModeManager.MODE_NIGHT_NO;
+        UiModeManager modes = context.getSystemService(UiModeManager.class);
+        modes.setNightMode(wanted);
+        return modes.getNightMode() == wanted;
+    }
+
+    /** Where Android has its own switch for the dark look. */
+    static Intent display() {
+        return new Intent(Settings.ACTION_DISPLAY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     }
 
     /** Draw behind the bars of the system, with signs in them that can be seen on the ground. */

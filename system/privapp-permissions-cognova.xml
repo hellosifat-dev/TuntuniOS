@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lets the home app change between light and dark on Android 10 and newer. -->
+<permissions>
+    <privapp-permissions package="codes.sifat.cognova">
+        <permission name="android.permission.MODIFY_DAY_NIGHT_MODE" />
+    </privapp-permissions>
+</permissions>

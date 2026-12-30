@@ -122,7 +122,9 @@ public final class TabletActivity extends Activity {
         buttons.addView(button(R.string.android_details, Settings.ACTION_DEVICE_INFO_SETTINGS));
         boolean dark = Look.dark(this);
         View look = button(dark ? R.string.look_light : R.string.look_dark, null);
-        look.setOnClickListener(v -> Look.choose(this, !dark));
+        look.setOnClickListener(v -> {
+            if (!Look.choose(this, !dark)) startActivity(Look.display());
+        });
         buttons.addView(look);
         facts.addView(buttons);
     }

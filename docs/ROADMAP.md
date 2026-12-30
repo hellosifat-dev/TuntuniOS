@@ -35,11 +35,12 @@ projects), not `A-only`. LineageOS 18.1 (Android 11) GSI, build 20240121 `a64_bv
 - [x] A clean Android 9 system (phhusson treble v123, no Google apps) starts on the tablet
 - [x] An Android 11 system (LineageOS 18.1 GSI) starts on the tablet; Wi-Fi, the back camera and rotation work
 - [ ] On Android 11: sound by ear, the front camera and sleep
-- [ ] The whole [CogNova](COGNOVA.md) layer on Android 11: so far the home app; still open are the colours, names, start animation and real chip sizes
+- [ ] The whole [CogNova](COGNOVA.md) layer on Android 11: the image with all of it is built and checked; it still has to be written to the tablet and tried
 - [ ] Storage encryption on Android 11
-- [x] A current browser (Firefox) and learning apps for children (GCompris, and a Learn page with free sites)
+- [x] A current browser (Brave, or Firefox) and learning apps for children (GCompris, and a Learn page with free sites)
 - [x] YouTube and the learning sites tried in Firefox, with the internet of a computer over USB
-- [ ] The same over the tablet's own Wi-Fi, and the sound by ear
+- [x] YouTube in Brave on Android 11 over the tablet's own Wi-Fi: the picture plays and sound goes to the output
+- [ ] The sound by ear
 - [x] Its own identity on top of that system, in the manner of
   [Pocket Linux](https://github.com/hellosifat-dev/pocketlinux-m13): boot logo, start animation, name and
   version, wallpaper, and a page with the real state of the device. Grown-up in look, simple to use by touch.

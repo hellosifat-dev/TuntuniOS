@@ -26,6 +26,16 @@ CogNova is a layer on a clean Android 9 system, not a build from source. It has 
 `-Animation` is optional; `scripts/make_animation.py` makes the file. The start logo is a separate step that
 depends on the maker: `scripts/make_logo.py` is for MediaTek logo partitions.
 
+## Android 11: build one image instead
+
+The system image of LineageOS 18.1 shares blocks between files, so the installer above cannot write to it. The layer
+goes into the image on a computer, and the image is written to the device once:
+
+1. `scripts/build_theme.py APPS OUT` builds the look against that system's own apps (`APPS` holds copies of them, named
+   as in the script). Names that system does not have are left out and listed.
+2. `scripts/build_image.sh BASE.raw.img OUT BOOTANIMATION.zip NEW.raw.img` (Linux or WSL) makes the copy larger, undoes
+   the sharing, puts everything in, and checks the file system and every file it wrote.
+
 ## What it changes
 
 | Place | What |
@@ -38,14 +48,15 @@ depends on the maker: `scripts/make_logo.py` is for MediaTek logo partitions.
 
 ## Browser, YouTube and learning
 
-These two apps are not in this repository. Get them from F-Droid, compare the SHA-256 with its index, and install with `adb install`:
+These apps are not in this repository. Get them from the place named, compare the SHA-256 with the one published there, and install with `adb install`:
 
-| App | File on f-droid.org/repo | For |
+| App | File | For |
 | --- | --- | --- |
-| Firefox, built by F-Droid (Fennec) 162.0.1 | `org.mozilla.fennec_fdroid_1620100.apk` | today's web; the home screen shows it as Browser and hides the old one |
-| GCompris 26.2 | `net.gcompris.full_260200.apk` | learning games for ages 2 to 10, without internet |
+| Brave 1.101.68, needs Android 10 | `BraveMonoarm.apk`, github.com/brave/brave-browser releases | today's web, with ads blocked; the home screen shows it as Browser and hides the old one |
+| Firefox, built by F-Droid (Fennec) 162.0.1 | `org.mozilla.fennec_fdroid_1620100.apk`, f-droid.org/repo | the same for older Android; used when Brave is not there |
+| GCompris 26.2 | `net.gcompris.full_260200.apk`, f-droid.org/repo | learning games for ages 2 to 10, without internet |
 
-The home app adds two entries: **YouTube**, which opens the site in Firefox, and **Learn**, a page with GCompris and free sites (Khan Academy in English and Bangla, PhET, Scratch, PBS Kids, NASA Space Place). Without Firefox they open in whatever browser there is.
+The home app adds two entries: **YouTube**, which opens the site in Brave or Firefox, and **Learn**, a page with GCompris and free sites (Khan Academy in English and Bangla, PhET, Scratch, PBS Kids, NASA Space Place). Without either they open in whatever browser there is.
 YouTube Kids is left out: in a mobile browser its address leads only to a page about the service.
 
 GCompris asks for access to photos and files. Its games also work when the answer is no. It crashed once when the look was changed while it was still starting; changing it later did no harm.
@@ -55,9 +66,8 @@ GCompris asks for access to photos and files. Its games also work when the answe
 - Clock is dark in both looks, because it draws white signs itself. Notifications are dark in both too.
 - The base's own technical names (`treble`, `alps`) remain in the build fingerprint. No screen seen so far shows them.
 - Built against Android 9. Another version has other names inside; the build stops when a private name is missing.
-- On Android 11 (LineageOS 18.1) only the home app has been tried. It works as a normal app: `adb install`, then
-  `adb shell cmd package set-home-activity codes.sifat.cognova/.HomeActivity`. The colour packages do not fit yet, and
-  that image shares blocks between files, so its system partition cannot simply be made writable.
+- On Android 10 and newer only an app that comes with the system may change between light and dark. Installed as a
+  normal app, the home app opens Android's own display settings instead.
 - The browser, calendar and music apps of plain Android are old and keep their own look inside. The browser is from
   2018; for today's web, install a current one.
 - Settings counts memory its own way and may show what the kernel claims.

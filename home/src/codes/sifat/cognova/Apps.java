@@ -68,28 +68,28 @@ final class Apps {
         SIGNS.put("codes.sifat.cognova", R.drawable.cog);
         SIGNS.put(VideoActivity.class.getName(), R.drawable.ic_video);
         SIGNS.put(LearnActivity.class.getName(), R.drawable.ic_learn);
-        SIGNS.put(Sites.BROWSER, R.drawable.ic_browser);
-        NAMES.put(Sites.BROWSER, R.string.browser);
+        for (String app : Sites.BROWSERS) SIGNS.put(app, R.drawable.ic_browser);
         NAMES.put("org.chromium.webview_shell", R.string.browser);
         NAMES.put("com.android.documentsui", R.string.files);
         NAMES.put("com.android.gallery3d", R.string.photos);
     }
 
     private static final List<String> FIRST = Arrays.asList(
-            Sites.BROWSER, VideoActivity.class.getName(), LearnActivity.class.getName(),
+            Sites.BROWSERS.get(0), Sites.BROWSERS.get(1), VideoActivity.class.getName(), LearnActivity.class.getName(),
             "com.android.gallery3d", "com.android.settings", "com.android.camera2");
 
     static List<Entry> all(Context context) {
         PackageManager pm = context.getPackageManager();
         Intent launcher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
         List<Entry> entries = new ArrayList<>();
-        boolean current = Sites.installed(context, Sites.BROWSER);
+        String browser = Sites.browser(context);
         for (ResolveInfo info : pm.queryIntentActivities(launcher, 0)) {
             String app = info.activityInfo.packageName;
-            if (current && PLAIN_BROWSERS.contains(app)) continue;     // two would both be called Browser
+            if (browser != null && PLAIN_BROWSERS.contains(app)) continue;     // two would both be called Browser
             Integer sign = SIGNS.get(info.activityInfo.name), name = NAMES.get(app);
             if (sign == null) sign = SIGNS.get(app);
             Drawable icon = sign == null ? info.loadIcon(pm) : context.getDrawable(sign);
+            if (app.equals(browser)) name = R.string.browser;     // a second one keeps its own name
             String label = name == null ? info.loadLabel(pm).toString() : context.getString(name);
             boolean removable = (info.activityInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) == 0;
             entries.add(new Entry(new ComponentName(app, info.activityInfo.name), label,
@@ -109,6 +109,7 @@ final class Apps {
         List<Entry> home = new ArrayList<>();
         for (String name : chosen == null ? FIRST : Arrays.asList(chosen.split("\n"))) {
             if (home.size() == ON_HOME) break;
+            if (chosen == null && Sites.BROWSERS.contains(name) && !name.equals(Sites.browser(context))) continue;
             for (Entry entry : all) {
                 if (name.equals(entry.name.flattenToString()) || name.equals(entry.name.getPackageName())
                         || name.equals(entry.name.getClassName())) {

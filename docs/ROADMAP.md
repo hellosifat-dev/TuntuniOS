@@ -28,7 +28,8 @@ projects), not `A-only`. LineageOS 18.1 (Android 11) GSI, build 20240121 `a64_bv
 - [x] Daily time limit (tried on an emulator)
 - [x] Child lock for any Android device: allowed apps only, no notification panel, no installing
 - [ ] A signed release that others can install without building
-- [ ] A build script for Linux and macOS
+- [x] A build script for Linux and macOS (run in Git Bash so far, not on those two)
+- [x] The CogNova home in Bangla as well; English stays the first language
 - [ ] Clean system image: remove the data-collecting updater, ad and factory apps and the faked specs
 - [x] Parent screen shows whether storage is encrypted
 - [x] [Storage encryption](ENCRYPTION.md) on the clean system, and what it costs in speed
@@ -36,7 +37,7 @@ projects), not `A-only`. LineageOS 18.1 (Android 11) GSI, build 20240121 `a64_bv
 - [x] An Android 11 system (LineageOS 18.1 GSI) starts on the tablet; Wi-Fi, the back camera and rotation work
 - [ ] On Android 11: sound by ear, the front camera and sleep
 - [ ] The whole [CogNova](COGNOVA.md) layer on Android 11: the image with all of it is built and checked; it still has to be written to the tablet and tried
-- [ ] Storage encryption on Android 11
+- [ ] Storage encryption on Android 11: the system has what it needs and the steps are rehearsed; it comes last
 - [x] A current browser (Brave, or Firefox) and learning apps for children (GCompris, and a Learn page with free sites)
 - [x] YouTube and the learning sites tried in Firefox, with the internet of a computer over USB
 - [x] YouTube in Brave on Android 11 over the tablet's own Wi-Fi: the picture plays and sound goes to the output

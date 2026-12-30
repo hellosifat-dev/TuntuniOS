@@ -35,6 +35,7 @@ goes into the image on a computer, and the image is written to the device once:
    as in the script). Names that system does not have are left out and listed.
 2. `scripts/build_image.sh BASE.raw.img OUT BOOTANIMATION.zip NEW.raw.img` (Linux or WSL) makes the copy larger, undoes
    the sharing, puts everything in, and checks the file system and every file it wrote.
+3. After the first start, `scripts/check_device.sh`, run on the device as root, says what is there and what is missing.
 
 ## What it changes
 
@@ -65,6 +66,7 @@ GCompris asks for access to photos and files. Its games also work when the answe
 
 - Clock is dark in both looks, because it draws white signs itself. Notifications are dark in both too.
 - The base's own technical names (`treble`, `alps`) remain in the build fingerprint. No screen seen so far shows them.
+- In Bangla, the names the look gives to parts of Android itself stay as Android translated them. The home app has its own.
 - Built against Android 9. Another version has other names inside; the build stops when a private name is missing.
 - On Android 10 and newer only an app that comes with the system may change between light and dark. Installed as a
   normal app, the home app opens Android's own display settings instead.

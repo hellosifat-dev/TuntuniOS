@@ -16,6 +16,7 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.format.DateFormat;
 import android.text.style.ForegroundColorSpan;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -77,7 +78,7 @@ public final class HomeActivity extends Activity {
         root.addView(drawer);
         FrameLayout both = root;
         both.setSystemUiVisibility(Look.bars(this));
-        int side = Look.dp(this, wide ? 44 : 32);
+        int side = Look.dp(this, side());
         both.setOnApplyWindowInsetsListener((view, insets) -> {
             for (View content : new View[] {page, sheet}) {
                 content.setPadding(side + insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
@@ -142,6 +143,10 @@ public final class HomeActivity extends Activity {
             return true;
         }
         return super.dispatchTouchEvent(touch);
+    }
+
+    private int side() {
+        return Look.wide(this) ? 44 : 32;
     }
 
     // the time
@@ -256,8 +261,8 @@ public final class HomeActivity extends Activity {
         all = Apps.all(this);
         home = Apps.onHome(this, all);
         favourites.removeAllViews();
-        for (Apps.Entry entry : home) favourites.addView(app(entry, 60), cell());
-        View more = app(getString(R.string.all_apps), new Tile(this, getDrawable(R.drawable.ic_apps), true), 60);
+        for (Apps.Entry entry : home) favourites.addView(app(entry, favourites), cell());
+        View more = app(getString(R.string.all_apps), new Tile(this, getDrawable(R.drawable.ic_apps), true), favourites);
         more.setOnClickListener(v -> open());
         favourites.addView(more, cell());
         show(search.getText().toString());
@@ -267,7 +272,7 @@ public final class HomeActivity extends Activity {
         everything.removeAllViews();
         String wanted = words.trim().toLowerCase(Locale.getDefault());
         for (Apps.Entry entry : all) {
-            if (entry.label.toLowerCase(Locale.getDefault()).contains(wanted)) everything.addView(app(entry, 60), cell());
+            if (entry.label.toLowerCase(Locale.getDefault()).contains(wanted)) everything.addView(app(entry, everything), cell());
         }
         // empty cells keep a short last row from spreading over the whole width
         for (int k = everything.getChildCount(); k > 0 && k < everything.getColumnCount(); k++) {
@@ -283,14 +288,14 @@ public final class HomeActivity extends Activity {
         return cell;
     }
 
-    private View app(Apps.Entry entry, int size) {
-        View view = app(entry.label, entry.icon.copy(), size);
+    private View app(Apps.Entry entry, GridLayout row) {
+        View view = app(entry.label, entry.icon.copy(), row);
         view.setOnClickListener(v -> start(entry.intent()));
         view.setOnLongClickListener(v -> { choices(v, entry); return true; });
         return view;
     }
 
-    private View app(String name, Tile sign, int size) {
+    private View app(String name, Tile sign, GridLayout row) {
         LinearLayout view = new LinearLayout(this);
         view.setOrientation(LinearLayout.VERTICAL);
         view.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -299,12 +304,17 @@ public final class HomeActivity extends Activity {
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(sign);
         icon.setScaleType(ImageView.ScaleType.FIT_XY);
-        view.addView(icon, new LinearLayout.LayoutParams(Look.dp(this, size), Look.dp(this, size)));
+        view.addView(icon, new LinearLayout.LayoutParams(Look.dp(this, 60), Look.dp(this, 60)));
         TextView label = Look.text(this, name, 15, R.color.paper, false);
         label.setGravity(Gravity.CENTER);
         label.setSingleLine(true);
         label.setEllipsize(TextUtils.TruncateAt.END);
-        label.setPadding(Look.dp(this, 4), Look.dp(this, 9), Look.dp(this, 4), 0);
+        label.setPadding(Look.dp(this, 2), Look.dp(this, 9), Look.dp(this, 2), 0);
+        // with large text set in Android a name can be wider than its place: smaller letters before a cut
+        float room = Look.dp(this, (getResources().getConfiguration().screenWidthDp - 2f * side()) / row.getColumnCount() - 4);
+        float wanted = label.getPaint().measureText(name);
+        if (wanted > room) label.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                Math.max(Look.dp(this, 12), label.getTextSize() * room / wanted * 0.98f));
         view.addView(label, new LinearLayout.LayoutParams(-1, -2));
         view.setContentDescription(name);
         return view;

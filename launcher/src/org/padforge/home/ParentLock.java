@@ -14,7 +14,9 @@ import javax.crypto.spec.PBEKeySpec;
 
 /** The parent PIN. Only a salted, slow hash of it is stored. */
 final class ParentLock {
-    private static final int ITERATIONS = 60_000;
+    // Kept modest so a weak tablet does not freeze. No iteration count can protect a short
+    // PIN by itself; the hash stays in the app's private storage.
+    private static final int ITERATIONS = 20_000;
     private static final int FREE_TRIES = 5;
     private static final long WAIT_MS = 30_000;
 

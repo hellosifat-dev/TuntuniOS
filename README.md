@@ -10,11 +10,17 @@ A clean, calm, child-friendly system for cheap Android tablets, built around wha
 
 A small home screen app (`launcher/`), in English and Bangla:
 
-- a clock and large tiles, showing only the apps a parent has allowed
-- a parent screen behind a PIN, stored as a salted PBKDF2 hash
-- the device's real memory and storage, read from the kernel
+<p>
+  <img src="docs/screenshots/home.png" width="300" alt="The home screen: a clock face, a greeting and four large app icons">
+  <img src="docs/screenshots/home-bn.png" width="300" alt="The same home screen in Bangla">
+</p>
 
-**It is not a lock yet.** A child can still reach Android settings from the notification shade, and there is no time limit. Both are on the [roadmap](docs/ROADMAP.md). Version 0.1 compiles; it has not been tested on a device.
+- a clock face a child can learn to read, and large icons for only the apps a parent has allowed
+- a parent screen behind a number pad PIN, stored as a salted PBKDF2 hash
+- the device's real memory and storage, read from the kernel
+- one plain [theme](docs/THEME.md), in portrait and landscape
+
+**It is not a lock yet.** A child can still reach Android settings from the notification shade, and there is no time limit. Both are on the [roadmap](docs/ROADMAP.md). Version 0.1 has been tried on an Android 17 emulator at the tablet's screen size, not yet on the tablet or on Android 9.
 
 ### Build
 

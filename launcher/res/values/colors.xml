@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The values are explained in docs/THEME.md. -->
+<resources>
+    <color name="paper">#FFF6F8FB</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="ink">#FF14213D</color>
+    <color name="quiet">#FF5C667A</color>
+    <color name="line">#FFE3E8F0</color>
+    <color name="blue">#FF2F5BEA</color>
+    <color name="marigold">#FFF5A300</color>
+</resources>

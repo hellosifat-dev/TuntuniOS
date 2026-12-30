@@ -20,6 +20,7 @@ syscall). An Android 10 `arm32_binder64` A-only GSI may be worth a try later.
 
 - [x] Identify the hardware and what the stock system does
 - [x] PadForge Home 0.1: allowed apps, parent PIN, real specs
+- [x] The [theme](THEME.md), applied to the home screen
 - [ ] Back up the stock firmware and check the backup
 - [ ] Test PadForge Home on the tablet
 - [ ] Daily time limit

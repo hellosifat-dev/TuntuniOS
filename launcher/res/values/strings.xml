@@ -12,7 +12,6 @@
     <string name="pin_new">Make a parent PIN (4 digits or more)</string>
     <string name="pin_again">Type the PIN again</string>
     <string name="pin_enter">Parent PIN</string>
-    <string name="pin_short">Use 4 digits or more</string>
     <string name="pin_mismatch">The PINs did not match</string>
     <string name="pin_wrong">Wrong PIN</string>
     <string name="pin_wait">Too many tries. Wait %1$d seconds.</string>
@@ -20,4 +19,6 @@
     <string name="cancel">Cancel</string>
     <string name="about_device">This device, really</string>
     <string name="facts">Android %1$s (API %2$d)\nMemory: %3$s\nStorage: %4$s free of %5$s</string>
+    <string name="erase">Erase</string>
+    <string name="done">Done</string>
 </resources>

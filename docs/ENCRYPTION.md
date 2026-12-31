@@ -55,6 +55,11 @@ them lie under a `fuse` mount whose program is gone once the apps are stopped. S
 2. `umount` every mount whose source is `/data/media`
 3. `umount` the six from the data partition, the deepest first
 
+The second try let go of all of that and still found `/data` busy. `stop` ends the apps, but `tombstoned`, `keystore`,
+`credstore` and `gatekeeperd` keep running with files or their working folder in `/data`. Stop them by name
+(`setprop ctl.stop keystore`): a service that is only killed is started again at once. To see who is in there use
+`ls -l /proc/[0-9]*/fd` and `ls -ld /proc/[0-9]*/cwd`; `find /proc -lname` finds nothing on this system.
+
 `vold` has to stay alive, because it does the encrypting. Try the order beforehand in a copy of the mounts
 (`unshare -m`, then make each one private with `mount -o private none PLACE`): there it leaves nothing mounted.
 

@@ -37,6 +37,9 @@ goes into the image on a computer, and the image is written to the device once:
    the sharing, puts everything in, and checks the file system and every file it wrote.
 3. After the first start, `scripts/check_device.sh`, run on the device as root, says what is there and what is missing.
 
+The new image no longer shares blocks, so a later change to one file needs no new image: as root, `mount -o remount,rw /`,
+copy the file beside the old one, give it the same owner, mode and `chcon` label, rename it over the old one, restart.
+
 ## What it changes
 
 | Place | What |

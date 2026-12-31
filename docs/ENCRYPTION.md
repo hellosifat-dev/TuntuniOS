@@ -10,9 +10,10 @@ A requirement: what is stored on the device is encrypted.
 
 ## The first tablet
 
-The stock system was not encrypted. On the clean Android 9 system it is **on since 2026-12-30**: full-disk
+The stock system was not encrypted. On the clean Android 9 system it was on from 2026-12-30: full-disk
 encryption (`aes-cbc-essiv:sha256`), which is what this kernel supports. The tablet starts by itself, and
-`ro.crypto.state` is `encrypted`.
+`ro.crypto.state` is `encrypted`. The Android 11 system that replaced it on the same evening began unencrypted and
+is **on since 2026-12-31** ([below](#android-11)).
 
 | 400 MB, once each | Before | After |
 |---|---|---|
@@ -43,6 +44,8 @@ A factory reset or a rewritten `userdata` may need these steps again; that has n
 On since 2026-12-31, at the third try, with 0.9 GB in use and everything kept: apps, settings and Wi-Fi. The disk itself no longer
 shows a file system, the opened one does, and `scripts/check_device.sh` passes. What was looked at beforehand: `vdc` still has `enablecrypto`,
 `vdc.rc` has `on defaultcrypto`, `fstab` still names the `metadata` partition, and that partition was empty.
+
+`scripts/encrypt_data.sh` does all of what follows, and has a rehearsal that changes nothing. It took about a minute.
 
 Step 3 needs more than on Android 9. The data partition is mounted in six places there (`/data`, `/data/user/0` and four
 under `/data_mirror`), and all of them have to go. A script that does this must not lie on `/data` itself.

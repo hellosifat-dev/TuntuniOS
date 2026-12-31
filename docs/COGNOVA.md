@@ -1,12 +1,12 @@
 # CogNova OS on a device
 
-CogNova is a layer on a clean Android 9 system, not a build from source. It has been put on one tablet, the
-[XPad Air 6](devices/xpad-air-6.md), on phhusson's treble v123 image. It needs `adb root`, so a
-`userdebug` system.
+CogNova is a layer on a clean Android system, not a build from source. It has been put on one tablet, the
+[XPad Air 6](devices/xpad-air-6.md): first on Android 9 (phhusson's treble v123 image), and since 2026-12-31 on
+Android 11 (LineageOS 18.1), which is what it runs now. It needs `adb root`, so a `userdebug` system.
 
 **It writes to the system partition.** [Back up](BACKUP.md) first.
 
-## Steps
+## Android 9: install it on the running system
 
 1. Start the clean system and connect the device with USB debugging on.
 2. Fetch the device's own framework, which the colour packages are built against:
@@ -65,12 +65,21 @@ YouTube Kids is left out: in a mobile browser its address leads only to a page a
 
 GCompris asks for access to photos and files. Its games also work when the answer is no. It crashed once when the look was changed while it was still starting; changing it later did no harm.
 
+## When you are done working on it
+
+Switch **Rooted debugging** and **USB debugging** off in the developer options. These base systems let any computer in
+over the cable while USB debugging is on, without asking on the screen. [Encrypt the storage](ENCRYPTION.md) and set a
+screen password if anything private will be on it.
+
 ## Known limits
+
+- Both base systems are signed with public test keys (Android 11 says so in a notice). An app signed with the same keys
+  can get system powers, so install apps only from places you trust.
 
 - Clock is dark in both looks, because it draws white signs itself. Notifications are dark in both too.
 - The base's own technical names (`treble`, `alps`) remain in the build fingerprint. No screen seen so far shows them.
 - In Bangla, the names the look gives to parts of Android itself stay as Android translated them. The home app has its own.
-- Built against Android 9. Another version has other names inside; the build stops when a private name is missing.
+- Built against Android 9 and Android 11. Another version has other names inside; the build stops when a private name is missing.
 - On Android 10 and newer only an app that comes with the system may change between light and dark. Installed as a
   normal app, the home app opens Android's own display settings instead.
 - The browser, calendar and music apps of plain Android are old and keep their own look inside. The browser is from

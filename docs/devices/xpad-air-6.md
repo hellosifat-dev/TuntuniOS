@@ -50,8 +50,9 @@ The list for `scripts/remove_apps.py`: [xpad-air-6.apps.txt](xpad-air-6.apps.txt
 - [ ] Child lock
 - [x] Firmware backup, 2026-12-30 ([how](../BACKUP.md)); restoring not tried
 - [x] Clean Android 9 system with [CogNova](../COGNOVA.md) on top, 2026-12-30
-- [x] [Encrypted storage](../ENCRYPTION.md), 2026-12-30
+- [x] [Encrypted storage](../ENCRYPTION.md): on Android 9, 2026-12-30; on Android 11, 2026-12-31
 - [x] 720p video at 30 frames, H.264 and VP9, in the hardware decoder: no frame lost in 250
-- [x] Clean Android 11 system (LineageOS 18.1 GSI), 2026-12-30, with the CogNova home app; no encryption on it yet
+- [x] Clean Android 11 system (LineageOS 18.1 GSI), 2026-12-30, and the whole CogNova layer on it, 2026-12-31
 - [x] Wi-Fi joined and internet used, a picture taken with the back camera, screen turned (all on Android 11)
-- [ ] Sound heard, front camera, sleep
+- [x] The front camera opens; the tablet sleeps and wakes (Android 11)
+- [ ] Sound heard, a restart with a screen password set

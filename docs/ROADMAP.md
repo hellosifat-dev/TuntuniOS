@@ -52,3 +52,16 @@ projects), not `A-only`. LineageOS 18.1 (Android 11) GSI, build 20240121 `a64_bv
 - [x] A light and a dark look
 - [x] Guides for installing, contributing and adding a device
 - [ ] Computers: try the app on an Android PC system, then decide about a Linux edition
+
+## Next
+
+The CogNova tablet is in its owner's hands since 2026-12-31, encrypted and with debugging off. In this order:
+
+1. **Daily use by the owner.** Sound, touch, typing, Wi-Fi, video, camera, the children's apps, a day on the battery.
+   What is wrong or ugly goes to the top of this list.
+2. **Mend what that finds**, and make one new image with everything in it.
+3. **A screen password**: set one, restart, and see that the tablet still opens.
+4. **Own keys** in place of the public test keys, then a signed release others can install.
+5. **Tuntuni Home on the tablet**: allowed apps, child lock and time limit on a real device.
+6. **Bangla** for the names the look gives to parts of Android.
+7. **A second device**, then computers.

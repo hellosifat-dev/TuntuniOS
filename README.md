@@ -4,7 +4,7 @@ A clean, calm, open source system that turns a spare device into a children's de
 
 The name is the tailorbird (টুনটুনি, *tuntuni*), the small, clever hero of Bengali children's stories.
 
-**Status: early.** Two editions share this repository: **CogNova OS**, a grown-up Android layer that runs on one tablet, and **Tuntuni Home**, a home screen for children with a child lock. There is no ready image to download, only the scripts that build one. Computers are not supported yet.
+**Status: early.** Two editions share this repository: **CogNova OS**, a grown-up layer that runs on one tablet, on Android 11 and with encrypted storage, and **Tuntuni Home**, a home screen for children with a child lock. There is no ready image to download, only the scripts that build one. Computers are not supported yet.
 
 বাংলায়: পড়ে থাকা বা সস্তা ডিভাইসকে বাচ্চাদের জন্য পরিষ্কার, সাধারণ আর নিরাপদ একটা ডিভাইস বানানোর ওপেন সোর্স প্রজেক্ট। আগে Android, পরে কম্পিউটার। কাজ সবে শুরু।
 
@@ -26,6 +26,7 @@ The home app is in English, and in Bangla when that is the language of the devic
 - `system/`: what is added to the system partition, and the script that puts it there
 - `scripts/build_image.sh`: puts all of it into one system image
 - `scripts/check_device.sh`: looks on the device whether everything is there and working
+- `scripts/encrypt_data.sh`: [encrypts](docs/ENCRYPTION.md#android-11) the storage of a running Android 11 system and keeps what is on it
 - `scripts/make_logo.py`, `scripts/make_animation.py`: the start logo and animation
 
 [How to put it on a device](docs/COGNOVA.md)
@@ -73,7 +74,7 @@ Needs Android 9 (API 28) or newer.
 
 ## The first device
 
-[XPad Air 6](docs/devices/xpad-air-6.md): it reports Android 15, 8 GB of memory and 512 GB of storage. It has Android 9, 1.5 GB and 32 GB.
+[XPad Air 6](docs/devices/xpad-air-6.md): as sold it reports Android 15, 8 GB of memory and 512 GB of storage. It had Android 9, 1.5 GB and 32 GB. Now it runs Android 11 and shows its real numbers.
 
 ## Firmware
 

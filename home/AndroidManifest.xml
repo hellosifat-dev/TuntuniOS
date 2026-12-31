@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="codes.sifat.cognova"
-    android:versionCode="5"
-    android:versionName="1.4">
+    android:versionCode="6"
+    android:versionName="1.5">
 
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
@@ -42,6 +42,7 @@
         <activity
             android:name=".TabletActivity"
             android:exported="true"
+            android:taskAffinity="codes.sifat.cognova.tablet"
             android:label="@string/this_tablet"
             android:icon="@drawable/cog">
             <intent-filter>

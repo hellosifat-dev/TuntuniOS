@@ -13,9 +13,13 @@ is "home screen" "$(has "$home" "$app/")" "$home"
 is "home came with the system" "$([ -s /system/priv-app/CogNovaHome/CogNovaHome.apk ] && echo yes)"
 info=$(dumpsys package $app)
 is "home may change light and dark" "$(has "$info" "MODIFY_DAY_NIGHT_MODE: granted=true")"
-looks=$(ls /system/product/overlay/theme-*.apk 2>/dev/null | wc -l)
-on=$(cmd overlay list | grep -c "^\[x\] $app.theme")
-is "looks switched on: $on of $looks" "$([ "$looks" -gt 0 ] && [ "$on" = "$looks" ] && echo yes)" "$(cmd overlay list | grep "$app.theme" | grep -v '^\[x\]' | tr '\n' ' ')"
+looks=0; on=0; off=                            # asked one by one: the list leaves out a look for the system itself
+for apk in /system/product/overlay/theme-*.apk; do
+    [ -e "$apk" ] || continue
+    look=${apk##*/theme-}; look=${look%.apk}; looks=$((looks + 1))
+    case "$(cmd overlay dump $app.theme.$look)" in *STATE_ENABLED*) on=$((on + 1));; *) off="$off $look";; esac
+done
+is "looks switched on: $on of $looks" "$([ "$looks" -gt 0 ] && [ "$on" = "$looks" ] && echo yes)" "off:$off"
 other=$(cmd overlay list | grep '^\[x\]' | grep -v "$app" | grep accent)
 is "no other accent colour" "$(same "$other" "")" "$other"
 is "size of the storage chip" "$([ "$(getprop ro.cognova.flash_mib)" -gt 0 ] 2>/dev/null && echo yes)" "$(getprop ro.cognova.flash_mib)"

@@ -9,7 +9,9 @@
     <color name="homepage_connected_device_background">#ff3a3833</color>
     <color name="homepage_display_background">#ff3a3833</color>
     <color name="homepage_generic_icon_background">#ff3a3833</color>
+    <color name="homepage_location_background">#ff3a3833</color>
     <color name="homepage_network_background">#ff3a3833</color>
+    <color name="homepage_privacy_background">#ff3a3833</color>
     <color name="homepage_security_background">#ff3a3833</color>
     <color name="homepage_sound_background">#ff3a3833</color>
     <color name="homepage_storage_background">#ff3a3833</color>

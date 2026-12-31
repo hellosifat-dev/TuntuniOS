@@ -46,6 +46,18 @@ Not turned on yet. What was looked at on the tablet, without changing anything: 
 Step 3 needs more than on Android 9. The data partition is mounted in six places there (`/data`, `/data/user/0` and four
 under `/data_mirror`), and all of them have to go. A script that does this must not lie on `/data` itself.
 
+Those six are not enough. The first try, on 2026-12-31, never got `/data` free: it gave up after a minute and a half,
+restarted, and nothing had been written. The shared storage is an `sdcardfs` mount over `/data/media`, shown in a dozen
+places under `/mnt` and `/storage`, and while one of them is left `/data` answers "Device or resource busy". Most of
+them lie under a `fuse` mount whose program is gone once the apps are stopped. So, after `stop`:
+
+1. `umount -l` every mount of the type `fuse`
+2. `umount` every mount whose source is `/data/media`
+3. `umount` the six from the data partition, the deepest first
+
+`vold` has to stay alive, because it does the encrypting. Try the order beforehand in a copy of the mounts
+(`unshare -m`, then make each one private with `mount -o private none PLACE`): there it leaves nothing mounted.
+
 ## The password is the owner's choice
 
 As on any Android device: set a screen password and it is asked for, leave it unset and nothing is asked.

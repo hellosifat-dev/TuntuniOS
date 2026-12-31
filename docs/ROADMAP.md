@@ -36,11 +36,11 @@ projects), not `A-only`. LineageOS 18.1 (Android 11) GSI, build 20240121 `a64_bv
 - [x] A clean Android 9 system (phhusson treble v123, no Google apps) starts on the tablet
 - [x] An Android 11 system (LineageOS 18.1 GSI) starts on the tablet; Wi-Fi, the back camera and rotation work
 - [x] On Android 11 the front camera opens
-- [ ] On Android 11: sleep
+- [x] On Android 11: sleep (18 times in 25 minutes off the cable, and it woke each time)
 - [x] The whole [CogNova](COGNOVA.md) layer on Android 11: written to the tablet with the data kept, it starts, and `scripts/check_device.sh` passes
 - [x] Mended after that and running on the tablet: home 1.5 ("This tablet" did not open from the list of all apps) and the colours of the Privacy and Location signs in Settings
 - [ ] The new image with both in it, started on a tablet
-- [ ] Storage encryption on Android 11: two tries stopped before writing anything, because the shared storage and four system services kept the data partition busy; both mended and rehearsed, to be tried again
+- [x] [Storage encryption](ENCRYPTION.md#android-11) on Android 11, with the data kept
 - [x] A current browser (Brave, or Firefox) and learning apps for children (GCompris, and a Learn page with free sites)
 - [x] YouTube and the learning sites tried in Firefox, with the internet of a computer over USB
 - [x] YouTube in Brave on Android 11 over the tablet's own Wi-Fi: the picture plays and sound goes to the output

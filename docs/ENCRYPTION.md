@@ -40,8 +40,9 @@ A factory reset or a rewritten `userdata` may need these steps again; that has n
 
 ### Android 11
 
-Not turned on yet. What was looked at on the tablet, without changing anything: `vdc` still has `enablecrypto`,
-`vdc.rc` has `on defaultcrypto`, `fstab` still names the `metadata` partition, and that partition is empty.
+On since 2026-12-31, at the third try, with 0.9 GB in use and everything kept: apps, settings and Wi-Fi. The disk itself no longer
+shows a file system, the opened one does, and `scripts/check_device.sh` passes. What was looked at beforehand: `vdc` still has `enablecrypto`,
+`vdc.rc` has `on defaultcrypto`, `fstab` still names the `metadata` partition, and that partition was empty.
 
 Step 3 needs more than on Android 9. The data partition is mounted in six places there (`/data`, `/data/user/0` and four
 under `/data_mirror`), and all of them have to go. A script that does this must not lie on `/data` itself.
